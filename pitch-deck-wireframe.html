@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aliyah Now — Brochure Wireframe</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#111; font-family:Arial,sans-serif; padding:48px 32px; }
+
+    .doc-title {
+      text-align:center; color:#555; font-size:10px;
+      letter-spacing:3px; text-transform:uppercase; margin-bottom:40px;
+    }
+
+    /* ── Page wrappers ── */
+    /* A4 landscape = 297 × 210 mm → ratio 297:210 */
+    /* Single page */
+    .pg-wrap {
+      max-width:860px; margin:0 auto 48px;
+    }
+    /* Spread = 2 × A4 landscape */
+    .sp-wrap {
+      max-width:1720px; margin:0 auto 48px;
+      /* On narrower screens allow horizontal scroll */
+      overflow-x:auto;
+    }
+
+    .pg-label {
+      color:#444; font-size:9px; letter-spacing:2px;
+      text-transform:uppercase; margin-bottom:8px; white-space:nowrap;
+    }
+
+    .page {
+      width:100%; aspect-ratio:297/210;
+      background:#f0ede8; position:relative; overflow:hidden;
+    }
+
+    /* Spread container */
+    .spread {
+      min-width:1200px; /* enforce minimum so it doesn't collapse */
+      aspect-ratio:594/210;
+      background:#f0ede8; position:relative; overflow:hidden;
+      display:flex;
+    }
+
+    /* Center binding */
+    .spread::after {
+      content:''; position:absolute;
+      left:50%; top:0; bottom:0; width:2px;
+      background:linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0.08), rgba(0,0,0,0.18));
+      z-index:20;
+    }
+
+    .pg-l, .pg-r {
+      width:50%; height:100%; position:relative; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+
+    /* ── Wireframe primitives ── */
+    .wf  { background:#c8c5c0; border-radius:2px; }
+    .wfm { background:#b8b5b0; border-radius:2px; }
+    .wfl { background:#d8d5d0; border-radius:2px; }
+
+    .bar     { height:9px; background:#c0bdc8; border-radius:2px; }
+    .bar.s   { width:32%; }
+    .bar.m   { width:58%; }
+    .bar.l   { width:80%; }
+    .bar.f   { width:100%; }
+    .bar + .bar { margin-top:5px; }
+
+    .lbl  { display:block; font-size:7px; letter-spacing:2px; text-transform:uppercase; color:#999; margin-bottom:5px; }
+    .h1   { height:32px; background:#b8b5b0; border-radius:2px; }
+    .h2   { height:22px; background:#bfbcb8; border-radius:2px; }
+    .h3   { height:14px; background:#c4c1bc; border-radius:2px; }
+    .divr { height:1px; background:#ccc; margin:10px 0; }
+
+    .card { background:#e8e5e0; border:1px solid #d4d1cc; border-radius:2px; padding:10px; }
+    .qblock { background:#e2dfd8; border-left:3px solid #bbb; padding:7px 9px; border-radius:0 2px 2px 0; }
+    .ico  { background:#c0bdb8; border-radius:50%; }
+    .btn  { background:#b0ada8; height:22px; border-radius:2px; display:flex; align-items:center; justify-content:center; }
+    .btn::after { content:"[ BUTTON ]"; font-size:6px; letter-spacing:1.5px; color:#e8e5e0; font-weight:700; }
+    .tag  { display:inline-block; background:#c4c1bc; height:14px; width:48px; border-radius:7px; }
+
+    .chat-l { background:#e0ddd6; border-radius:0 6px 6px 6px; padding:5px 8px; }
+    .chat-r { background:#c8c5c0; border-radius:6px 0 6px 6px; padding:5px 8px; align-self:flex-end; }
+
+    /* Page number */
+    .pg-num {
+      position:absolute; bottom:10px; font-size:7px;
+      letter-spacing:1px; color:#bbb; font-family:monospace;
+    }
+    .pg-num.l { left:16px; }
+    .pg-num.r { right:16px; }
+
+    /* Dark page variant */
+    .dark {
+      background:#252525;
+    }
+    .dark .h1 { background:#484848; }
+    .dark .h2 { background:#404040; }
+    .dark .h3 { background:#383838; }
+    .dark .bar { background:#383838; }
+    .dark .wf  { background:#404040; }
+    .dark .wfm { background:#505050; }
+    .dark .divr { background:#333; }
+    .dark .pg-num { color:#444; }
+
+    /* BG watermark lines (dark pages) */
+    .bg-lines {
+      position:absolute; inset:0; pointer-events:none;
+      background:repeating-linear-gradient(
+        0deg, transparent, transparent 17px,
+        rgba(255,255,255,0.035) 17px, rgba(255,255,255,0.035) 18px
+      );
+    }
+
+    /* Diagonal band (accent) */
+    .diag-band {
+      position:absolute; inset:0; overflow:hidden; pointer-events:none;
+    }
+    .diag-band::before {
+      content:''; position:absolute;
+      top:0; right:0; width:45%; height:100%;
+      background:rgba(0,0,0,0.08);
+      clip-path:polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    /* Accent stripe */
+    .stripe { height:5px; background:#999; flex-shrink:0; }
+    .stripe.top { position:absolute; top:0; left:0; right:0; }
+    .stripe.bottom { position:absolute; bottom:0; left:0; right:0; }
+
+    /* ── Layout helpers ── */
+    .col { display:flex; flex-direction:column; }
+    .row { display:flex; flex-direction:row; }
+    .g6  { gap:6px; }
+    .g8  { gap:8px; }
+    .g10 { gap:10px; }
+    .g12 { gap:12px; }
+    .g16 { gap:16px; }
+    .g20 { gap:20px; }
+    .pad { padding:28px; }
+    .pad-sm { padding:20px; }
+    .pad-xs { padding:14px; }
+    .center-all { align-items:center; justify-content:center; }
+    .flex1 { flex:1; }
+    .jc { justify-content:center; }
+    .ac { align-items:center; }
+    .mt4 { margin-top:4px; } .mt6 { margin-top:6px; }
+    .mt8 { margin-top:8px; } .mt12 { margin-top:12px; }
+    .mb4 { margin-bottom:4px; } .mb6 { margin-bottom:6px; }
+    .mb8 { margin-bottom:8px; }
+    .fill { height:100%; }
+    .bg-alt { background:#e8e5e0; }
+  </style>
+</head>
+<body>
+
+<p class="doc-title">Aliyah Now — Print Brochure Wireframe · A4 Horizontal · 1 Cover + 5 Spreads + 1 Back</p>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 1 — COVER (single A4 landscape)
+     ══════════════════════════════════════════════ -->
+<div class="pg-wrap">
+  <div class="pg-label">Page 1 — Cover</div>
+  <div class="page dark">
+    <div class="bg-lines"></div>
+    <!-- Left third: logo + mark -->
+    <div style="position:absolute;inset:0;display:flex;">
+      <div class="col pad g16 jc" style="width:42%;position:relative;z-index:2;">
+        <!-- Star mark placeholder -->
+        <div class="ico" style="width:48px;height:48px;opacity:0.5;"></div>
+        <div class="h1" style="width:90%;"></div>
+        <div class="h3" style="width:60%;"></div>
+        <div class="divr" style="width:70%;"></div>
+        <div class="col g8">
+          <div class="bar l"></div>
+          <div class="bar m"></div>
+        </div>
+        <div class="btn mt12" style="width:110px;"></div>
+      </div>
+      <!-- Right: full-bleed image placeholder -->
+      <div style="flex:1;background:#1e1e1e;display:flex;align-items:center;justify-content:center;clip-path:polygon(8% 0,100% 0,100% 100%,0% 100%);">
+        <div style="width:60px;height:60px;background:#333;border-radius:2px;opacity:0.6;"></div>
+      </div>
+    </div>
+    <!-- Bottom bar -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:28px;background:#1a1a1a;display:flex;align-items:center;padding:0 28px;justify-content:space-between;z-index:3;">
+      <div class="bar s" style="background:#3a3a3a;"></div>
+      <div class="bar s" style="background:#3a3a3a;"></div>
+    </div>
+    <span class="pg-num l">P.1</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SPREAD 1 — Pages 2–3: Problem | Why Now
+     ══════════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 2–3 — The Problem | Why Now</div>
+  <div class="spread">
+
+    <!-- PAGE 2: The Problem -->
+    <div class="pg-l">
+      <div class="stripe top" style="background:#bbb;"></div>
+      <div class="row fill">
+        <!-- Left accent column -->
+        <div style="width:38%;background:#e4e1db;padding:32px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px;">
+          <span class="lbl">The Problem</span>
+          <!-- Big number -->
+          <div class="h1" style="width:70%;height:40px;"></div>
+          <div class="bar l"></div>
+          <div class="bar m"></div>
+          <div class="divr"></div>
+          <div class="bar f"></div>
+          <div class="bar l"></div>
+          <div class="bar m"></div>
+        </div>
+        <!-- Right: stat grid -->
+        <div style="flex:1;padding:32px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;">
+          <div class="h3" style="width:60%;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="card col g6"><div class="h2 mb4"></div><div class="bar f"></div><div class="bar m"></div></div>
+            <div class="card col g6"><div class="h2 mb4"></div><div class="bar f"></div><div class="bar m"></div></div>
+            <div class="card col g6"><div class="h2 mb4"></div><div class="bar f"></div><div class="bar m"></div></div>
+            <div class="card col g6"><div class="h2 mb4"></div><div class="bar f"></div><div class="bar m"></div></div>
+          </div>
+        </div>
+      </div>
+      <span class="pg-num r">2</span>
+    </div>
+
+    <!-- PAGE 3: Why Now -->
+    <div class="pg-r">
+      <div class="col fill pad g10" style="justify-content:center;">
+        <span class="lbl">Why Now</span>
+        <div class="h1" style="width:80%;"></div>
+        <div class="bar l"></div>
+        <div class="bar f"></div>
+        <div class="bar m"></div>
+        <div class="qblock mt8">
+          <div class="bar l mb4"></div>
+          <div class="bar f mb4"></div>
+          <div class="bar s"></div>
+        </div>
+        <div class="divr"></div>
+        <!-- Timeline dots -->
+        <div class="col g10">
+          <div class="row g8 ac"><div class="ico" style="width:10px;height:10px;flex-shrink:0;"></div><div class="col flex1 g4"><div class="bar f"></div><div class="bar m"></div></div></div>
+          <div class="row g8 ac"><div class="ico" style="width:10px;height:10px;flex-shrink:0;"></div><div class="col flex1 g4"><div class="bar l"></div><div class="bar s"></div></div></div>
+          <div class="row g8 ac"><div class="ico" style="width:10px;height:10px;flex-shrink:0;"></div><div class="col flex1 g4"><div class="bar f"></div><div class="bar m"></div></div></div>
+          <div class="row g8 ac"><div class="ico" style="width:10px;height:10px;flex-shrink:0;border:2px solid #bbb;background:transparent;border-radius:50%;"></div><div class="col flex1 g4"><div class="bar l"></div><div class="bar f"></div></div></div>
+        </div>
+      </div>
+      <span class="pg-num r">3</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SPREAD 2 — Pages 4–5: Our Answer | Bulletin Board
+     ══════════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 4–5 — Our Answer | Bulletin Board Feature</div>
+  <div class="spread">
+
+    <!-- PAGE 4: Our Answer -->
+    <div class="pg-l bg-alt">
+      <div class="col fill pad-sm center-all g12">
+        <span class="lbl" style="text-align:center;">Our Answer</span>
+        <div class="h1" style="width:70%;"></div>
+        <div class="bar m" style="margin:0 auto;"></div>
+        <div class="divr" style="width:60%;"></div>
+        <!-- 3 feature pillars -->
+        <div class="row g10" style="width:100%;justify-content:center;">
+          <div class="card col ac g6" style="flex:1;padding:14px 10px;">
+            <div class="ico" style="width:32px;height:32px;margin-bottom:4px;"></div>
+            <div class="h3" style="width:80%;"></div>
+            <div class="bar f"></div>
+            <div class="bar l"></div>
+          </div>
+          <div class="card col ac g6" style="flex:1;padding:14px 10px;">
+            <div class="ico" style="width:32px;height:32px;margin-bottom:4px;"></div>
+            <div class="h3" style="width:80%;"></div>
+            <div class="bar f"></div>
+            <div class="bar l"></div>
+          </div>
+          <div class="card col ac g6" style="flex:1;padding:14px 10px;">
+            <div class="ico" style="width:32px;height:32px;margin-bottom:4px;"></div>
+            <div class="h3" style="width:80%;"></div>
+            <div class="bar f"></div>
+            <div class="bar l"></div>
+          </div>
+        </div>
+        <div class="row g6 mt8">
+          <span class="tag"></span><span class="tag"></span><span class="tag"></span>
+        </div>
+      </div>
+      <span class="pg-num r">4</span>
+    </div>
+
+    <!-- PAGE 5: Bulletin Board Feature -->
+    <div class="pg-r">
+      <div class="row fill">
+        <!-- Left: description -->
+        <div style="width:40%;padding:28px 20px;display:flex;flex-direction:column;justify-content:center;gap:9px;">
+          <span class="lbl">Feature 01</span>
+          <div class="h2" style="width:100%;"></div>
+          <div class="bar l"></div>
+          <div class="bar f"></div>
+          <div class="bar m"></div>
+          <div class="divr"></div>
+          <div class="col g8">
+            <div class="row g6 ac"><div style="width:5px;height:5px;background:#bbb;flex-shrink:0;"></div><div class="bar f" style="margin:0;flex:1;"></div></div>
+            <div class="row g6 ac"><div style="width:5px;height:5px;background:#bbb;flex-shrink:0;"></div><div class="bar l" style="margin:0;flex:1;"></div></div>
+            <div class="row g6 ac"><div style="width:5px;height:5px;background:#bbb;flex-shrink:0;"></div><div class="bar m" style="margin:0;flex:1;"></div></div>
+          </div>
+        </div>
+        <!-- Right: bulletin board UI -->
+        <div style="flex:1;background:#e8e5e0;padding:20px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px;">
+          <div class="h3" style="width:50%;margin-bottom:4px;"></div>
+          <!-- Posts -->
+          <div class="card row g8" style="padding:8px;">
+            <div class="ico" style="width:24px;height:24px;flex-shrink:0;"></div>
+            <div class="col flex1 g4"><div class="bar s"></div><div class="bar f"></div><div class="bar m"></div></div>
+          </div>
+          <div class="card row g8" style="padding:8px;">
+            <div class="ico" style="width:24px;height:24px;flex-shrink:0;"></div>
+            <div class="col flex1 g4"><div class="bar s"></div><div class="bar f"></div><div class="bar l"></div></div>
+          </div>
+          <div class="card row g8" style="padding:8px;opacity:0.65;">
+            <div class="ico" style="width:24px;height:24px;flex-shrink:0;"></div>
+            <div class="col flex1 g4"><div class="bar s"></div><div class="bar f"></div><div class="bar m"></div></div>
+          </div>
+          <!-- Input bar -->
+          <div style="background:#dedad4;border-radius:2px;height:24px;display:flex;align-items:center;padding:0 8px;gap:6px;margin-top:4px;">
+            <div class="bar f flex1" style="height:7px;"></div>
+            <div class="btn" style="width:48px;height:16px;font-size:5px;"></div>
+          </div>
+        </div>
+      </div>
+      <span class="pg-num r">5</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SPREAD 3 — Pages 6–7: AI Chatbot | Audience
+     ══════════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 6–7 — AI Debate Chatbot | The Audience</div>
+  <div class="spread">
+
+    <!-- PAGE 6: AI Chatbot -->
+    <div class="pg-l">
+      <div class="row fill">
+        <!-- Left: chat UI -->
+        <div style="flex:1;background:#e8e5e0;padding:20px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px;">
+          <div class="h3" style="width:55%;margin-bottom:4px;"></div>
+          <div class="col g8">
+            <div class="chat-r" style="max-width:70%;"><div class="bar l" style="margin:0;"></div><div class="bar m" style="margin-top:4px;"></div></div>
+            <div class="chat-l" style="max-width:80%;"><div class="bar f" style="margin:0;"></div><div class="bar l" style="margin-top:4px;"></div><div class="bar m" style="margin-top:4px;"></div></div>
+            <div class="chat-r" style="max-width:55%;align-self:flex-end;"><div class="bar l" style="margin:0;"></div></div>
+            <div class="chat-l" style="max-width:75%;"><div class="bar f" style="margin:0;"></div><div class="bar l" style="margin-top:4px;"></div></div>
+          </div>
+          <div style="background:#dedad4;border-radius:2px;height:22px;display:flex;align-items:center;padding:0 8px;gap:6px;margin-top:4px;">
+            <div class="bar f flex1" style="height:7px;"></div>
+            <div class="btn" style="width:40px;height:16px;"></div>
+          </div>
+        </div>
+        <!-- Right: description -->
+        <div style="width:40%;padding:28px 20px;display:flex;flex-direction:column;justify-content:center;gap:9px;">
+          <span class="lbl">Feature 02</span>
+          <div class="h2" style="width:100%;"></div>
+          <div class="bar l"></div>
+          <div class="bar f"></div>
+          <div class="bar m"></div>
+          <div class="divr"></div>
+          <div class="col g8">
+            <div class="row g6 ac"><div style="width:5px;height:5px;background:#bbb;flex-shrink:0;"></div><div class="bar f" style="margin:0;flex:1;"></div></div>
+            <div class="row g6 ac"><div style="width:5px;height:5px;background:#bbb;flex-shrink:0;"></div><div class="bar l" style="margin:0;flex:1;"></div></div>
+            <div class="row g6 ac"><div style="width:5px;height:5px;background:#bbb;flex-shrink:0;"></div><div class="bar m" style="margin:0;flex:1;"></div></div>
+          </div>
+          <div class="btn mt8" style="width:100px;"></div>
+        </div>
+      </div>
+      <span class="pg-num r">6</span>
+    </div>
+
+    <!-- PAGE 7: Audience -->
+    <div class="pg-r">
+      <div class="col fill pad g12" style="justify-content:center;">
+        <span class="lbl">The Audience</span>
+        <div class="h2" style="width:65%;"></div>
+        <div class="bar l"></div>
+        <!-- Persona cards -->
+        <div class="row g10 mt4">
+          <div class="card col ac g6" style="flex:1;padding:10px;">
+            <div class="ico" style="width:28px;height:28px;margin-bottom:4px;"></div>
+            <div class="h3" style="width:80%;margin-bottom:4px;"></div>
+            <div class="bar f"></div><div class="bar l"></div>
+          </div>
+          <div class="card col ac g6" style="flex:1;padding:10px;">
+            <div class="ico" style="width:28px;height:28px;margin-bottom:4px;"></div>
+            <div class="h3" style="width:80%;margin-bottom:4px;"></div>
+            <div class="bar f"></div><div class="bar l"></div>
+          </div>
+          <div class="card col ac g6" style="flex:1;padding:10px;">
+            <div class="ico" style="width:28px;height:28px;margin-bottom:4px;"></div>
+            <div class="h3" style="width:80%;margin-bottom:4px;"></div>
+            <div class="bar f"></div><div class="bar l"></div>
+          </div>
+        </div>
+        <div class="divr"></div>
+        <!-- Map placeholder -->
+        <div style="background:#e0ddd8;border-radius:2px;height:90px;display:flex;align-items:center;justify-content:center;">
+          <div style="width:40px;height:30px;background:#ccc;border-radius:2px;opacity:0.6;"></div>
+        </div>
+        <div class="bar m" style="margin:0 auto;"></div>
+      </div>
+      <span class="pg-num r">7</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SPREAD 4 — Pages 8–9: How It Works | Movement
+     ══════════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 8–9 — How It Works | The Movement</div>
+  <div class="spread">
+
+    <!-- PAGE 8: How It Works -->
+    <div class="pg-l bg-alt">
+      <div class="col fill pad center-all g14" style="gap:14px;">
+        <span class="lbl" style="text-align:center;">How It Works</span>
+        <div class="h2" style="width:60%;"></div>
+        <!-- 4-step flow -->
+        <div class="row g8 ac" style="width:100%;justify-content:center;margin-top:6px;">
+          <div class="card col ac g6" style="flex:1;padding:12px 8px;">
+            <div class="ico" style="width:28px;height:28px;margin-bottom:4px;"></div>
+            <div style="width:16px;height:16px;background:#c0bdb8;border-radius:50%;margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#f0ede8;font-weight:700;">1</div>
+            <div class="bar f"></div><div class="bar m"></div>
+          </div>
+          <div style="width:20px;height:1px;background:#bbb;flex-shrink:0;"></div>
+          <div class="card col ac g6" style="flex:1;padding:12px 8px;">
+            <div class="ico" style="width:28px;height:28px;margin-bottom:4px;"></div>
+            <div style="width:16px;height:16px;background:#c0bdb8;border-radius:50%;margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#f0ede8;font-weight:700;">2</div>
+            <div class="bar f"></div><div class="bar m"></div>
+          </div>
+          <div style="width:20px;height:1px;background:#bbb;flex-shrink:0;"></div>
+          <div class="card col ac g6" style="flex:1;padding:12px 8px;">
+            <div class="ico" style="width:28px;height:28px;margin-bottom:4px;"></div>
+            <div style="width:16px;height:16px;background:#c0bdb8;border-radius:50%;margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#f0ede8;font-weight:700;">3</div>
+            <div class="bar f"></div><div class="bar m"></div>
+          </div>
+          <div style="width:20px;height:1px;background:#bbb;flex-shrink:0;"></div>
+          <div class="card col ac g6" style="flex:1;padding:12px 8px;">
+            <div class="ico" style="width:28px;height:28px;margin-bottom:4px;"></div>
+            <div style="width:16px;height:16px;background:#c0bdb8;border-radius:50%;margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#f0ede8;font-weight:700;">4</div>
+            <div class="bar f"></div><div class="bar m"></div>
+          </div>
+        </div>
+        <div class="bar m" style="margin:0 auto;margin-top:4px;"></div>
+      </div>
+      <span class="pg-num r">8</span>
+    </div>
+
+    <!-- PAGE 9: The Movement -->
+    <div class="pg-r">
+      <div class="row fill">
+        <!-- Left: pull quote -->
+        <div style="width:42%;background:#e0ddd6;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;">
+          <span class="lbl">The Movement</span>
+          <div style="width:20px;height:20px;background:#c0bdb8;border-radius:2px;"></div>
+          <div class="h1" style="width:100%;height:28px;"></div>
+          <div class="bar f"></div>
+          <div class="bar l"></div>
+          <div class="bar f"></div>
+          <div class="bar m"></div>
+          <div class="divr"></div>
+          <div class="bar s"></div>
+        </div>
+        <!-- Right: stats + testimonials -->
+        <div style="flex:1;padding:28px 18px;display:flex;flex-direction:column;justify-content:center;gap:10px;">
+          <div class="h3" style="width:60%;"></div>
+          <!-- Stats row -->
+          <div class="row g10 mt4">
+            <div class="col ac g4" style="flex:1;"><div style="height:28px;background:#d0cdc8;border-radius:2px;margin-bottom:4px;"></div><div class="bar f"></div></div>
+            <div class="col ac g4" style="flex:1;"><div style="height:28px;background:#d0cdc8;border-radius:2px;margin-bottom:4px;"></div><div class="bar f"></div></div>
+            <div class="col ac g4" style="flex:1;"><div style="height:28px;background:#d0cdc8;border-radius:2px;margin-bottom:4px;"></div><div class="bar f"></div></div>
+          </div>
+          <div class="divr"></div>
+          <div class="qblock"><div class="bar l mb4"></div><div class="bar f mb4"></div><div class="bar s"></div></div>
+          <div class="qblock"><div class="bar f mb4"></div><div class="bar m mb4"></div><div class="bar s"></div></div>
+        </div>
+      </div>
+      <span class="pg-num r">9</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SPREAD 5 — Pages 10–11: Technology | Roadmap
+     ══════════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 10–11 — Technology & Build | Roadmap & Goals</div>
+  <div class="spread">
+
+    <!-- PAGE 10: Technology -->
+    <div class="pg-l">
+      <div class="row fill">
+        <!-- Left: stack list -->
+        <div style="width:42%;padding:28px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px;">
+          <span class="lbl">Technology</span>
+          <div class="h2" style="width:80%;"></div>
+          <div class="bar l"></div>
+          <div class="divr"></div>
+          <div class="h3" style="width:50%;"></div>
+          <div class="col g8 mt4">
+            <div class="row g8 ac"><div style="width:20px;height:20px;background:#c0bdb8;border-radius:2px;flex-shrink:0;"></div><div class="col flex1 g3"><div class="bar m" style="height:7px;"></div><div class="bar l" style="height:6px;"></div></div></div>
+            <div class="row g8 ac"><div style="width:20px;height:20px;background:#c0bdb8;border-radius:2px;flex-shrink:0;"></div><div class="col flex1 g3"><div class="bar m" style="height:7px;"></div><div class="bar l" style="height:6px;"></div></div></div>
+            <div class="row g8 ac"><div style="width:20px;height:20px;background:#c0bdb8;border-radius:2px;flex-shrink:0;"></div><div class="col flex1 g3"><div class="bar m" style="height:7px;"></div><div class="bar l" style="height:6px;"></div></div></div>
+            <div class="row g8 ac"><div style="width:20px;height:20px;background:#c0bdb8;border-radius:2px;flex-shrink:0;"></div><div class="col flex1 g3"><div class="bar m" style="height:7px;"></div><div class="bar l" style="height:6px;"></div></div></div>
+          </div>
+        </div>
+        <!-- Right: architecture diagram -->
+        <div style="flex:1;background:#e8e5e0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;">
+          <span class="lbl">Architecture</span>
+          <div style="background:#d8d5d0;border-radius:2px;width:90%;height:130px;display:flex;align-items:center;justify-content:center;">
+            <div style="width:36px;height:28px;background:#c0bdb8;border-radius:2px;opacity:0.7;"></div>
+          </div>
+          <div class="row g6">
+            <span class="tag"></span><span class="tag"></span><span class="tag"></span>
+          </div>
+        </div>
+      </div>
+      <span class="pg-num r">10</span>
+    </div>
+
+    <!-- PAGE 11: Roadmap -->
+    <div class="pg-r bg-alt">
+      <div class="col fill pad g12" style="justify-content:center;">
+        <span class="lbl">Roadmap</span>
+        <div class="h2" style="width:65%;"></div>
+        <!-- Gantt bars -->
+        <div class="col g8 mt4">
+          <div class="row g10 ac"><div class="bar s" style="width:70px;flex-shrink:0;height:7px;"></div><div style="height:18px;background:#bbb;border-radius:2px;width:34%;"></div></div>
+          <div class="row g10 ac"><div class="bar s" style="width:70px;flex-shrink:0;height:7px;"></div><div style="height:18px;background:#bbb;border-radius:2px;width:28%;margin-left:32%;"></div></div>
+          <div class="row g10 ac"><div class="bar s" style="width:70px;flex-shrink:0;height:7px;"></div><div style="height:18px;background:#c8c5c0;border-radius:2px;width:24%;margin-left:58%;"></div></div>
+          <div class="row g10 ac"><div class="bar s" style="width:70px;flex-shrink:0;height:7px;"></div><div style="height:18px;background:#d4d1cc;border-radius:2px;width:16%;margin-left:80%;border:1px dashed #bbb;"></div></div>
+        </div>
+        <div class="divr"></div>
+        <!-- KPIs -->
+        <div class="row g10">
+          <div class="card flex1 col g4" style="padding:8px;"><div class="bar m"></div><div style="height:18px;background:#c0bdb8;border-radius:2px;margin-top:4px;width:50%;"></div></div>
+          <div class="card flex1 col g4" style="padding:8px;"><div class="bar m"></div><div style="height:18px;background:#c0bdb8;border-radius:2px;margin-top:4px;width:50%;"></div></div>
+          <div class="card flex1 col g4" style="padding:8px;"><div class="bar m"></div><div style="height:18px;background:#c0bdb8;border-radius:2px;margin-top:4px;width:50%;"></div></div>
+          <div class="card flex1 col g4" style="padding:8px;"><div class="bar m"></div><div style="height:18px;background:#c0bdb8;border-radius:2px;margin-top:4px;width:50%;"></div></div>
+        </div>
+      </div>
+      <span class="pg-num r">11</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 12 — BACK COVER (single A4 landscape)
+     ══════════════════════════════════════════════ -->
+<div class="pg-wrap">
+  <div class="pg-label">Page 12 — Back Cover / Call to Action</div>
+  <div class="page dark">
+    <div class="bg-lines"></div>
+    <!-- Diagonal split -->
+    <div style="position:absolute;inset:0;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;width:58%;height:100%;background:#2e2e2e;clip-path:polygon(0 0,100% 0,82% 100%,0 100%);"></div>
+    </div>
+    <!-- Left: CTA block -->
+    <div style="position:absolute;top:0;left:0;width:55%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:36px;gap:12px;z-index:2;">
+      <div class="ico" style="width:36px;height:36px;opacity:0.5;"></div>
+      <div class="h1" style="width:80%;"></div>
+      <div class="h3" style="width:55%;"></div>
+      <div style="height:1px;background:#3a3a3a;width:70%;margin:4px 0;"></div>
+      <div class="bar l"></div>
+      <div class="bar f"></div>
+      <div class="row g10 mt8">
+        <div class="btn" style="width:100px;"></div>
+        <div style="width:80px;height:22px;background:#2e2e2e;border-radius:2px;border:1px solid #444;"></div>
+      </div>
+    </div>
+    <!-- Right: QR + contact -->
+    <div style="position:absolute;top:0;right:0;width:40%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;">
+      <div style="width:72px;height:72px;background:#333;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+        <div style="width:54px;height:54px;background:#3e3e3e;border-radius:2px;"></div>
+      </div>
+      <div class="bar s" style="background:#3a3a3a;width:70px;"></div>
+      <div style="height:1px;background:#333;width:60%;margin:2px 0;"></div>
+      <div class="bar m" style="background:#2e2e2e;width:90px;"></div>
+      <div class="bar s" style="background:#2e2e2e;width:70px;"></div>
+    </div>
+    <!-- Bottom strip -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:24px;background:#1a1a1a;display:flex;align-items:center;padding:0 28px;justify-content:space-between;z-index:3;">
+      <div class="bar s" style="background:#2e2e2e;"></div>
+      <div class="bar s" style="background:#2e2e2e;"></div>
+    </div>
+    <span class="pg-num l" style="bottom:34px;color:#3a3a3a;">P.12</span>
+  </div>
+</div>
+
+</body>
+</html>

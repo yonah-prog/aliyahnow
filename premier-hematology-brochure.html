@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Premier Hematology — Brochure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --p900: #2D1254; --p800: #3D1A6E; --p700: #5B2D8E;
+      --p600: #7340A8; --p500: #8B52C0; --p400: #A875D6;
+      --p300: #C4A0E6; --p200: #DFC7F3; --p100: #F2E8FB; --p50: #FAF5FE;
+      --teal: #10A0A0; --teal-lt: #D6F5F5; --teal-dk: #0D7A7A;
+      --g900: #111827; --g700: #374151; --g500: #6B7280;
+      --g300: #D1D5DB; --g100: #F3F4F6; --white: #FFFFFF;
+      --font: 'Poppins', system-ui, sans-serif;
+      --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+      --sh: 0 4px 20px rgba(45,18,84,0.12);
+    }
+
+    body {
+      font-family: var(--font);
+      background: #1a1a1a;
+      padding: 48px 32px;
+    }
+
+    /* ── Layout wrappers ── */
+    .doc-title {
+      text-align: center; color: #444; font-size: 10px;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px;
+    }
+    .pg-wrap  { max-width: 860px;  margin: 0 auto 48px; }
+    .sp-wrap  { max-width: 1720px; margin: 0 auto 48px; overflow-x: auto; }
+    .pg-label { color: #444; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+
+    .page {
+      width: 100%; aspect-ratio: 297/210;
+      position: relative; overflow: hidden; background: var(--white);
+    }
+    .spread {
+      min-width: 1200px; aspect-ratio: 594/210;
+      position: relative; overflow: hidden; background: var(--white);
+      display: flex;
+    }
+    .spread::after {
+      content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to right, rgba(45,18,84,0.15), rgba(45,18,84,0.05), rgba(45,18,84,0.15));
+      z-index: 30;
+    }
+    .pg-l, .pg-r { width: 50%; height: 100%; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+    /* ── Shared utilities ── */
+    .eyebrow {
+      font-size: 9px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--p400); margin-bottom: 8px;
+    }
+    .eyebrow.teal { color: var(--teal); }
+    .eyebrow.white { color: rgba(255,255,255,0.55); }
+    .eyebrow.light { color: var(--p300); }
+
+    .divr { height: 1px; background: var(--p100); margin: 14px 0; }
+    .divr.dark { background: rgba(255,255,255,0.12); }
+    .divr.teal { background: var(--teal-lt); }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: var(--r-pill);
+      font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .tag-purple { background: var(--p100); color: var(--p700); }
+    .tag-teal   { background: var(--teal-lt); color: var(--teal-dk); }
+    .tag-white  { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); }
+
+    .btn-br {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font); font-weight: 700; font-size: 11px;
+      padding: 9px 20px; border-radius: var(--r-pill);
+      border: none; cursor: pointer; text-decoration: none; letter-spacing: 0.3px;
+    }
+    .btn-primary { background: var(--p700); color: var(--white); box-shadow: 0 4px 16px rgba(91,45,142,0.35); }
+    .btn-white   { background: var(--white); color: var(--p700); box-shadow: var(--sh); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.4); }
+    .btn-teal    { background: var(--teal); color: var(--white); }
+
+    .pg-num {
+      position: absolute; bottom: 12px;
+      font-size: 8px; font-weight: 600; letter-spacing: 1px; color: var(--p300);
+      font-family: monospace;
+    }
+    .pg-num.l { left: 20px; }
+    .pg-num.r { right: 20px; }
+    .pg-num.dark { color: rgba(255,255,255,0.2); }
+
+    /* Decorative orb */
+    .orb {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, var(--p400) 0%, transparent 70%);
+      opacity: 0.25;
+    }
+
+    /* ══════════════════════════════
+       PAGE 1 — COVER
+    ══════════════════════════════ */
+    #p1 { background: var(--p900); }
+    #p1 .bg-lines {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 20px,
+        rgba(255,255,255,0.025) 20px, rgba(255,255,255,0.025) 21px);
+    }
+    #p1 .photo-block {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 52%;
+      background: linear-gradient(135deg, #3D1A6E 0%, #1e0a38 100%);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    #p1 .photo-inner {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #4a2070 0%, #1a0840 60%, #0d0520 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px; opacity: 0.7;
+    }
+    #p1 .photo-inner .ph-icon { font-size: 64px; opacity: 0.3; }
+    #p1 .photo-inner .ph-text { font-size: 9px; letter-spacing: 2px; color: var(--p300); opacity: 0.5; text-transform: uppercase; }
+
+    /* ══════════════════════════════
+       SERVICE CARD
+    ══════════════════════════════ */
+    .svc-card {
+      background: var(--white); border-radius: var(--r-md);
+      padding: 14px 16px;
+      border-top: 3px solid var(--p600);
+      box-shadow: 0 2px 12px rgba(45,18,84,0.08);
+    }
+    .svc-card.teal { border-top-color: var(--teal); }
+    .svc-card .svc-icon { font-size: 22px; margin-bottom: 8px; }
+    .svc-card h4 { font-size: 12px; font-weight: 700; color: var(--p800); margin-bottom: 5px; line-height: 1.3; }
+    .svc-card p  { font-size: 10px; color: var(--g500); line-height: 1.55; }
+
+    /* ══════════════════════════════
+       PILLAR / TRUST ITEM
+    ══════════════════════════════ */
+    .pillar { display: flex; gap: 14px; align-items: flex-start; }
+    .pillar-ico {
+      width: 38px; height: 38px; border-radius: var(--r-md); flex-shrink: 0;
+      background: var(--p100); display: flex; align-items: center;
+      justify-content: center; font-size: 18px;
+    }
+    .pillar-ico.teal { background: var(--teal-lt); }
+    .pillar h4 { font-size: 12px; font-weight: 700; color: var(--p800); margin-bottom: 4px; }
+    .pillar p  { font-size: 11px; color: var(--g500); line-height: 1.55; }
+
+    /* ══════════════════════════════
+       STEP CARD
+    ══════════════════════════════ */
+    .step-card {
+      background: var(--white); border-radius: var(--r-lg); padding: 18px 16px;
+      box-shadow: var(--sh); position: relative;
+    }
+    .step-num {
+      position: absolute; top: -12px; left: 16px;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--p700); color: var(--white);
+      font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-card h4 { font-size: 12px; font-weight: 700; color: var(--p800); margin-bottom: 6px; margin-top: 6px; }
+    .step-card p  { font-size: 10px; color: var(--g500); line-height: 1.6; }
+
+    /* ══════════════════════════════
+       STAT CHIP
+    ══════════════════════════════ */
+    .stat-chip {
+      background: rgba(255,255,255,0.08); border-radius: var(--r-md);
+      padding: 12px 16px; backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-chip .n { font-size: 26px; font-weight: 800; color: var(--white); line-height: 1; }
+    .stat-chip .l { font-size: 9px; font-weight: 500; color: var(--p300); margin-top: 3px; letter-spacing: 0.5px; }
+
+    /* contact line */
+    .contact-line {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .contact-line .ico {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; flex-shrink: 0;
+    }
+    .contact-line .val  { font-size: 12px; font-weight: 600; color: var(--white); }
+    .contact-line .lbl  { font-size: 9px; color: var(--p300); letter-spacing: 0.5px; }
+
+    /* accent stripe */
+    .stripe-top    { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .stripe-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; }
+
+    /* photo placeholder */
+    .photo-ph {
+      background: linear-gradient(135deg, var(--p200), var(--p400));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; opacity: 0.5;
+    }
+
+    /* quote mark */
+    .big-quote { font-size: 64px; line-height: 1; color: var(--p200); font-family: Georgia, serif; margin-bottom: -20px; }
+
+  </style>
+</head>
+<body>
+
+<p class="doc-title">Premier Hematology — A4 Horizontal Brochure · 1 Cover + 5 Spreads + 1 Back</p>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — COVER
+══════════════════════════════════════════ -->
+<div class="pg-wrap">
+  <div class="pg-label">Page 1 — Cover</div>
+  <div class="page" id="p1">
+    <div class="bg-lines"></div>
+    <div class="orb" style="width:300px;height:300px;top:-80px;left:-80px;"></div>
+    <div class="orb" style="width:200px;height:200px;bottom:0;left:30%;background:radial-gradient(circle,var(--teal),transparent 70%);opacity:0.1;"></div>
+
+    <!-- Photo right side -->
+    <div class="photo-block">
+      <div class="photo-inner">
+        <div class="ph-icon">🩸</div>
+        <div class="ph-text">Photo / Image</div>
+      </div>
+      <!-- teal accent strip -->
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--teal);opacity:0.6;"></div>
+    </div>
+
+    <!-- Left content -->
+    <div style="position:relative;z-index:2;width:52%;padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:16px;">
+      <!-- Logo mark -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--p500),var(--teal));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:white;">PH</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--white);line-height:1.2;">Premier Hematology</div>
+          <div style="font-size:9px;color:var(--p300);letter-spacing:1px;">& Oncology</div>
+        </div>
+      </div>
+
+      <div class="eyebrow light">Where Quality Care Meets Convenience</div>
+      <h1 style="font-size:32px;font-weight:800;color:var(--white);line-height:1.1;letter-spacing:-0.8px;">
+        Expert Care.<br><span style="color:var(--p300);">Close to Home.</span>
+      </h1>
+      <p style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.7;max-width:320px;">
+        Your needs are our priority. Our team works with you to create a tailor-made treatment plan for optimal care — without the extra hassle.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+        <a class="btn-br btn-white">📅 Book an Appointment</a>
+        <a class="btn-br btn-outline">Next-Day Infusions →</a>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--p500),var(--teal));z-index:3;"></div>
+    <span class="pg-num l dark">P.1</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SPREAD 1 — Pages 2–3: About the Practice
+══════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 2–3 — Welcome · The Practice That Cares</div>
+  <div class="spread">
+
+    <!-- PAGE 2 -->
+    <div class="pg-l" style="background:var(--p50);">
+      <div class="stripe-top" style="background:linear-gradient(to right,var(--p600),var(--p400));"></div>
+      <div style="padding:40px 40px 32px;display:flex;flex-direction:column;justify-content:center;height:100%;gap:14px;">
+        <div class="eyebrow">Welcome to Premier Hematology</div>
+        <h2 style="font-size:24px;font-weight:800;color:var(--p900);line-height:1.15;letter-spacing:-0.5px;">The Practice<br><span style="color:var(--p600);">That Cares.</span></h2>
+        <div class="divr"></div>
+        <p style="font-size:12px;color:var(--g700);line-height:1.75;">
+          The mission of the practice is to provide care to each one of our patients, and their families, in a professional, yet relaxed manner.
+        </p>
+        <p style="font-size:12px;color:var(--g700);line-height:1.75;">
+          Our team is composed of clinical professionals who understand our patients and their families' special needs. We realize our patients' needs are a priority and we respond to them both comprehensively and promptly.
+        </p>
+        <div class="divr"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <span class="tag tag-purple">Hematology</span>
+          <span class="tag tag-teal">Oncology</span>
+          <span class="tag tag-purple">Women's Health</span>
+          <span class="tag tag-teal">Infusion Centers</span>
+        </div>
+      </div>
+      <span class="pg-num r">2</span>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="pg-r">
+      <div style="display:flex;height:100%;">
+        <!-- Left: photo placeholder -->
+        <div class="photo-ph" style="width:42%;height:100%;"></div>
+        <!-- Right: stats + promise -->
+        <div style="flex:1;padding:36px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px;">
+          <div class="eyebrow">The Highest Standards</div>
+          <h3 style="font-size:16px;font-weight:700;color:var(--p900);line-height:1.3;">The Quality Care<br>That You Deserve.</h3>
+          <div class="divr"></div>
+          <!-- 3 mini stats -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div style="font-size:22px;font-weight:800;color:var(--p600);width:52px;flex-shrink:0;">6</div>
+              <div style="font-size:11px;color:var(--g700);line-height:1.4;">Conveniently located<br>Infusion Centers</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div style="font-size:22px;font-weight:800;color:var(--teal);width:52px;flex-shrink:0;">1-Day</div>
+              <div style="font-size:11px;color:var(--g700);line-height:1.4;">Next-day appointments<br>available</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div style="font-size:22px;font-weight:800;color:var(--p600);width:52px;flex-shrink:0;">100%</div>
+              <div style="font-size:11px;color:var(--g700);line-height:1.4;">On-site treatments —<br>no hospital waits</div>
+            </div>
+          </div>
+          <div class="divr"></div>
+          <a class="btn-br btn-primary" style="align-self:flex-start;">Schedule a Consultation</a>
+        </div>
+      </div>
+      <span class="pg-num r">3</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SPREAD 2 — Pages 4–5: Our Services
+══════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 4–5 — Our Services</div>
+  <div class="spread">
+
+    <!-- PAGE 4 -->
+    <div class="pg-l" style="background:var(--white);">
+      <div style="padding:36px 36px 28px;display:flex;flex-direction:column;height:100%;gap:16px;">
+        <div>
+          <div class="eyebrow">Getting You Back to Optimal Health</div>
+          <h2 style="font-size:22px;font-weight:800;color:var(--p900);line-height:1.2;letter-spacing:-0.4px;">Our Services</h2>
+        </div>
+        <div class="divr"></div>
+        <!-- Service cards: 3 -->
+        <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+          <div class="svc-card">
+            <div class="svc-icon">🔬</div>
+            <h4>Oncology</h4>
+            <p>Cure cancer with life-saving treatments. Our board-certified oncologists provide comprehensive, compassionate cancer care with the latest evidence-based therapies.</p>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon">🩸</div>
+            <h4>Hematology</h4>
+            <p>Specialising in blood health and blood diseases — from anemia and clotting disorders to sickle cell disease and bone marrow conditions.</p>
+          </div>
+          <div class="svc-card teal">
+            <div class="svc-icon">💜</div>
+            <h4>Women's Health</h4>
+            <p>Our practice cares about your women's health needs — iron deficiency, fatigue from pregnancy, heavy menstrual cycles, and targeted nutritional support.</p>
+          </div>
+        </div>
+      </div>
+      <span class="pg-num r">4</span>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="pg-r" style="background:var(--p50);">
+      <div style="padding:36px 36px 28px;display:flex;flex-direction:column;height:100%;justify-content:center;gap:12px;">
+        <!-- Service cards: 3 more -->
+        <div class="svc-card">
+          <div class="svc-icon">🧬</div>
+          <h4>Cancer Genetic Testing</h4>
+          <p>Robust genetic screening, counseling and testing capabilities available for patients — helping identify hereditary cancer risks and inform personalized treatment strategies.</p>
+        </div>
+        <div class="svc-card teal">
+          <div class="svc-icon">🌿</div>
+          <h4>Health &amp; Wellness</h4>
+          <p>For patients that require additional nutritional supplementation. We provide personalized vitamin infusion therapy and wellness plans tailored to your health goals.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">💉</div>
+          <h4>Infusion Centers</h4>
+          <p>Quality care by our expert staff at 6 conveniently located centers. Tailored iron infusions, IVIG, and specialty infusion therapy in a comfortable, welcoming environment.</p>
+        </div>
+        <div style="margin-top:8px;">
+          <a class="btn-br btn-primary">Book an Appointment</a>
+        </div>
+      </div>
+      <span class="pg-num r">5</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SPREAD 3 — Pages 6–7: Women's Health + Next-Day
+══════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 6–7 — Women's Health Services · Flexible Appointments</div>
+  <div class="spread">
+
+    <!-- PAGE 6 -->
+    <div class="pg-l" style="background:linear-gradient(160deg,var(--p900) 0%,#3D1A6E 100%);">
+      <div class="orb" style="width:260px;height:260px;top:-60px;right:-60px;opacity:0.2;"></div>
+      <div style="padding:44px 40px;display:flex;flex-direction:column;justify-content:center;height:100%;gap:16px;position:relative;z-index:2;">
+        <div class="eyebrow light">Featured Service</div>
+        <h2 style="font-size:24px;font-weight:800;color:var(--white);line-height:1.15;letter-spacing:-0.5px;">Women's Health<br><span style="color:var(--p300);">Services</span></h2>
+        <div class="divr dark"></div>
+        <p style="font-size:12px;color:rgba(255,255,255,0.7);line-height:1.75;">
+          We understand the unique health needs of women, especially when it comes to iron deficiency. Whether you're battling fatigue due to pregnancy, heavy menstrual cycles, or need to boost your iron levels, we're here to help.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;background:var(--teal);border-radius:50%;margin-top:5px;flex-shrink:0;"></div>
+            <p style="font-size:11px;color:rgba(255,255,255,0.6);">Iron deficiency &amp; anemia treatment</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;background:var(--teal);border-radius:50%;margin-top:5px;flex-shrink:0;"></div>
+            <p style="font-size:11px;color:rgba(255,255,255,0.6);">Pregnancy-related blood support</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;background:var(--teal);border-radius:50%;margin-top:5px;flex-shrink:0;"></div>
+            <p style="font-size:11px;color:rgba(255,255,255,0.6);">Heavy menstrual cycle management</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:5px;height:5px;background:var(--teal);border-radius:50%;margin-top:5px;flex-shrink:0;"></div>
+            <p style="font-size:11px;color:rgba(255,255,255,0.6);">Nutritional supplementation &amp; IV therapy</p>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <a class="btn-br btn-teal">Contact Us Today</a>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--teal);z-index:3;"></div>
+      <span class="pg-num r dark">6</span>
+    </div>
+
+    <!-- PAGE 7 -->
+    <div class="pg-r">
+      <div style="display:flex;height:100%;">
+        <!-- Content -->
+        <div style="flex:1;padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:16px;">
+          <div class="eyebrow teal">Flexible Scheduling</div>
+          <h2 style="font-size:22px;font-weight:800;color:var(--p900);line-height:1.2;letter-spacing:-0.4px;">Appointments<br>That Fit <span style="color:var(--p600);">Your Lifestyle.</span></h2>
+          <div class="divr"></div>
+          <!-- appointment features -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="pillar">
+              <div class="pillar-ico teal">📅</div>
+              <div>
+                <h4>Next-Day Iron Infusions</h4>
+                <p>Schedule your iron infusion for as early as the next business day. No long waits — just quick, effective care.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-ico">💻</div>
+              <div>
+                <h4>Virtual Consultations</h4>
+                <p>Start with a virtual appointment with one of our hematology experts — from the comfort of your home.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-ico">📍</div>
+              <div>
+                <h4>6 Convenient Locations</h4>
+                <p>Visit any of our 6 Infusion Centers across the region. Expert staff, comfortable environments, tailored care.</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:4px;">
+            <a class="btn-br btn-primary">Book an Appointment</a>
+          </div>
+        </div>
+      </div>
+      <span class="pg-num r">7</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SPREAD 4 — Pages 8–9: The Clinic You Can Trust
+══════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 8–9 — The Clinic You Can Trust · Quality Care</div>
+  <div class="spread">
+
+    <!-- PAGE 8 -->
+    <div class="pg-l" style="background:var(--p50);">
+      <div style="padding:40px 40px 32px;display:flex;flex-direction:column;justify-content:center;height:100%;gap:16px;">
+        <div>
+          <div class="eyebrow">The Clinic You Can Trust</div>
+          <h2 style="font-size:22px;font-weight:800;color:var(--p900);line-height:1.2;letter-spacing:-0.4px;">Quality Care with<br><span style="color:var(--p600);">Premier Hematology</span></h2>
+        </div>
+        <div class="divr"></div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="pillar">
+            <div class="pillar-ico">🏅</div>
+            <div>
+              <h4>Personalized Care</h4>
+              <p>We are board certified in hematology and oncology therapy and specialize in nutritional counseling and vitamin infusion therapy — tailored to each patient.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-ico teal">🏥</div>
+            <div>
+              <h4>On-Site Treatments</h4>
+              <p>Skip the long waits at hospitals and labs. At Premier Hematology, we perform treatments right on site — saving you time and reducing stress.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-ico">🔬</div>
+            <div>
+              <h4>In-House Lab</h4>
+              <p>Lab tests are performed right onsite, reducing turnaround time and helping you get results quicker so your care isn't delayed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="pg-num r">8</span>
+    </div>
+
+    <!-- PAGE 9 -->
+    <div class="pg-r" style="background:var(--p900);">
+      <div class="orb" style="width:300px;height:300px;bottom:-80px;right:-60px;opacity:0.2;"></div>
+      <div style="padding:44px 40px;display:flex;flex-direction:column;justify-content:center;height:100%;gap:20px;position:relative;z-index:2;">
+        <div class="eyebrow light">Why Patients Choose Us</div>
+        <div class="big-quote" style="color:rgba(255,255,255,0.1);">"</div>
+        <p style="font-size:16px;font-weight:600;color:var(--white);line-height:1.6;font-style:italic;">
+          "Our team responds to our patients' needs both comprehensively and promptly — because your health can't wait."
+        </p>
+        <p style="font-size:11px;color:var(--p300);font-weight:500;">— Premier Hematology Care Team</p>
+        <div class="divr dark"></div>
+        <!-- 3 stat chips -->
+        <div style="display:flex;gap:10px;">
+          <div class="stat-chip" style="flex:1;">
+            <div class="n">6</div>
+            <div class="l">Infusion Centers</div>
+          </div>
+          <div class="stat-chip" style="flex:1;">
+            <div class="n" style="font-size:18px;">Next</div>
+            <div class="n" style="font-size:14px;margin-top:0;">Day</div>
+            <div class="l">Appointments</div>
+          </div>
+          <div class="stat-chip" style="flex:1;">
+            <div class="n">On</div>
+            <div class="n" style="font-size:14px;">Site</div>
+            <div class="l">Lab & Treatments</div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--p500),var(--teal));z-index:3;"></div>
+      <span class="pg-num r dark">9</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SPREAD 5 — Pages 10–11: 3-Step Journey + CTA
+══════════════════════════════════════════ -->
+<div class="sp-wrap">
+  <div class="pg-label">Pages 10–11 — The 3-Step Journey · Book Today</div>
+  <div class="spread">
+
+    <!-- PAGE 10 -->
+    <div class="pg-l" style="background:var(--white);">
+      <div style="padding:40px 40px 32px;display:flex;flex-direction:column;justify-content:center;height:100%;gap:16px;">
+        <div>
+          <div class="eyebrow teal">It's Never Been This Convenient</div>
+          <h2 style="font-size:22px;font-weight:800;color:var(--p900);line-height:1.2;letter-spacing:-0.4px;">The 3-Step Journey<br><span style="color:var(--p600);">to Optimal Health</span></h2>
+        </div>
+        <div class="divr"></div>
+        <div style="display:flex;flex-direction:column;gap:20px;padding-top:8px;">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Next-Day Consultation</h4>
+            <p>Start with a virtual appointment with one of our hematology experts. We'll review your history and build your personalized care plan.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num" style="background:var(--teal);">2</div>
+            <h4>Treatment at Our Centers</h4>
+            <p>Visit one of our 6 Infusion Centers for tailored infusion services by our expert team — iron infusions, IVIG, and specialty therapies.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Follow-up Care</h4>
+            <p>Benefit from personalized follow-up care to keep your health on track. We monitor your progress and adjust your plan as needed.</p>
+          </div>
+        </div>
+      </div>
+      <span class="pg-num r">10</span>
+    </div>
+
+    <!-- PAGE 11 -->
+    <div class="pg-r" style="background:linear-gradient(160deg,var(--p700) 0%,var(--teal-dk) 100%);">
+      <div class="orb" style="width:280px;height:280px;top:-60px;left:-60px;background:radial-gradient(circle,rgba(255,255,255,0.1),transparent 70%);opacity:1;"></div>
+      <div style="padding:44px 40px;display:flex;flex-direction:column;justify-content:center;height:100%;gap:18px;position:relative;z-index:2;">
+        <div class="eyebrow light">Ready to Get Started?</div>
+        <h2 style="font-size:26px;font-weight:800;color:var(--white);line-height:1.15;letter-spacing:-0.5px;">
+          Flexible Next-Day<br>Appointments to Fit<br><span style="color:var(--p200);">Your Lifestyle.</span>
+        </h2>
+        <div class="divr dark"></div>
+        <p style="font-size:12px;color:rgba(255,255,255,0.7);line-height:1.75;">
+          We offer virtual consultations and next-day in-person appointments at 6 convenient infusion center locations. Getting the expert hematology and oncology care you need has never been easier.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+          <a class="btn-br btn-white" style="align-self:flex-start;">📅 Book an Appointment</a>
+          <a class="btn-br btn-outline" style="align-self:flex-start;">📞 Call 718-751-0664</a>
+        </div>
+        <div class="divr dark" style="margin-top:4px;"></div>
+        <p style="font-size:10px;color:rgba(255,255,255,0.45);line-height:1.6;">
+          Next-day appointments available · Most insurance accepted<br>Physician referrals welcome
+        </p>
+      </div>
+      <span class="pg-num r dark">11</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 12 — BACK COVER
+══════════════════════════════════════════ -->
+<div class="pg-wrap">
+  <div class="pg-label">Page 12 — Back Cover · Contact</div>
+  <div class="page" style="background:var(--p900);">
+    <div class="bg-lines" style="position:absolute;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(255,255,255,0.025) 20px,rgba(255,255,255,0.025) 21px);"></div>
+    <div class="orb" style="width:350px;height:350px;bottom:-100px;right:-80px;opacity:0.15;"></div>
+
+    <!-- Diagonal split -->
+    <div style="position:absolute;top:0;left:0;width:50%;height:100%;background:rgba(255,255,255,0.03);clip-path:polygon(0 0,100% 0,85% 100%,0 100%);z-index:1;"></div>
+
+    <div style="position:relative;z-index:2;display:flex;height:100%;">
+
+      <!-- Left: Logo + Tagline -->
+      <div style="width:44%;padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px;border-right:1px solid rgba(255,255,255,0.06);">
+        <!-- Logo -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+          <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--p500),var(--teal));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:white;">PH</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:var(--white);">Premier Hematology</div>
+            <div style="font-size:10px;color:var(--p300);letter-spacing:1px;">&amp; Oncology</div>
+          </div>
+        </div>
+        <div class="divr dark"></div>
+        <p style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.75;font-style:italic;">
+          "Where quality care meets convenience."
+        </p>
+        <p style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.7;">
+          Board certified in hematology and oncology therapy. Specializing in nutritional counseling, vitamin infusion therapy, and compassionate patient-first care.
+        </p>
+        <div class="divr dark"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag tag-white">Hematology</span>
+          <span class="tag tag-white">Oncology</span>
+          <span class="tag tag-white">Infusion</span>
+          <span class="tag tag-white">Women's Health</span>
+        </div>
+      </div>
+
+      <!-- Right: Contact Details -->
+      <div style="flex:1;padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:4px;">
+        <div class="eyebrow light" style="margin-bottom:12px;">Get in Touch</div>
+
+        <div class="contact-line">
+          <div class="ico">📞</div>
+          <div>
+            <div class="val">718-751-0664</div>
+            <div class="lbl">Main Phone</div>
+          </div>
+        </div>
+        <div class="contact-line">
+          <div class="ico">✉️</div>
+          <div>
+            <div class="val">office@premierhematology.com</div>
+            <div class="lbl">Email</div>
+          </div>
+        </div>
+        <div class="contact-line">
+          <div class="ico">📍</div>
+          <div>
+            <div class="val">16150 92nd Street</div>
+            <div class="val" style="font-size:11px;font-weight:500;color:rgba(255,255,255,0.6);">Howard Beach, NY 10414</div>
+            <div class="lbl">Primary Location</div>
+          </div>
+        </div>
+        <div class="contact-line">
+          <div class="ico">📋</div>
+          <div>
+            <div class="val">Physician Referral Form</div>
+            <div class="lbl">Available Online</div>
+          </div>
+        </div>
+        <div class="contact-line" style="border:none;">
+          <div class="ico">💳</div>
+          <div>
+            <div class="val">Billing Inquiries</div>
+            <div class="lbl">Contact our billing team</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <a class="btn-br btn-teal">📅 Book an Appointment</a>
+        </div>
+        <p style="font-size:9px;color:rgba(255,255,255,0.25);margin-top:12px;">Privacy Policy · premierhematology.com</p>
+      </div>
+
+    </div>
+
+    <!-- Bottom gradient bar -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--p500),var(--teal));z-index:3;"></div>
+    <span class="pg-num l dark" style="bottom:14px;">P.12</span>
+  </div>
+</div>
+
+</body>
+</html>

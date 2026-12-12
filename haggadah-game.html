@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הגדה של פסח — משחק לימוד</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --parchment:#f0e3c0;
+  --parchment2:#faf4e3;
+  --ink:#1c0f00;
+  --gold:#c4923a;
+  --gold2:#e8b84b;
+  --maroon:#7a1f1f;
+  --green:#2d6a4f;
+  --blue:#1a3a5c;
+  --shadow:rgba(0,0,0,0.25);
+  --red:#8b2020;
+}
+body{
+  font-family:'Frank Ruhl Libre',serif;
+  background:radial-gradient(ellipse at 50% 0%,#5c3010 0%,#2a1208 100%);
+  min-height:100vh;
+  direction:rtl;
+  color:var(--ink);
+}
+
+/* ===== SCREENS ===== */
+.screen{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+.screen.active{display:flex}
+
+/* ===== HOME ===== */
+#home .card{
+  background:var(--parchment);
+  border:3px solid var(--gold);
+  border-radius:16px;
+  padding:3rem 3.5rem;
+  max-width:540px;width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  text-align:center;
+}
+#home h1{font-size:2.8rem;font-weight:900;color:var(--maroon);line-height:1.2;margin-bottom:.4rem}
+#home .subtitle{font-size:1.15rem;color:#5a3a1a;margin-bottom:2rem;font-family:'Heebo',sans-serif}
+.progress-overview{
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  margin-bottom:2rem;padding:1rem;
+  background:rgba(0,0,0,0.07);border-radius:10px;
+}
+.prog-dot{
+  width:22px;height:22px;border-radius:50%;
+  background:#c8b48a;border:2px solid #a09070;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-family:'Heebo',sans-serif;font-weight:700;color:#6a5030;
+  cursor:pointer;transition:transform .2s;
+}
+.prog-dot.done{background:var(--green);border-color:#1d4d38;color:#fff}
+.prog-dot.current{background:var(--gold);border-color:#9a6a20;color:#fff;transform:scale(1.2)}
+.prog-dot:hover{transform:scale(1.15)}
+#home .btn-start{
+  background:var(--maroon);color:#f5e6c8;
+  border:none;border-radius:10px;padding:1rem 2.5rem;
+  font-size:1.3rem;font-family:'Frank Ruhl Libre',serif;font-weight:700;
+  cursor:pointer;transition:background .2s,transform .1s;
+  box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+#home .btn-start:hover{background:#9a2828;transform:translateY(-2px)}
+.home-stats{font-family:'Heebo',sans-serif;font-size:.9rem;color:#7a5a2a;margin-top:1rem}
+
+/* ===== LEVEL SCREEN ===== */
+#level-screen{padding:0;justify-content:flex-start}
+.top-bar{
+  width:100%;background:rgba(0,0,0,0.45);
+  padding:.6rem 1.5rem;display:flex;align-items:center;gap:1rem;
+  position:sticky;top:0;z-index:10;
+}
+.top-bar .section-label{
+  color:var(--gold2);font-size:1rem;font-weight:700;
+  font-family:'Heebo',sans-serif;flex:1;
+}
+.top-bar .level-num{color:#ccc;font-family:'Heebo',sans-serif;font-size:.9rem}
+.progress-bar-wrap{flex:2;height:8px;background:rgba(255,255,255,0.15);border-radius:4px;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--gold);border-radius:4px;transition:width .5s}
+.btn-home{
+  background:none;border:1px solid rgba(255,255,255,0.3);color:#ccc;
+  border-radius:6px;padding:.3rem .7rem;font-size:.85rem;cursor:pointer;
+  font-family:'Heebo',sans-serif;transition:border-color .2s,color .2s;
+}
+.btn-home:hover{border-color:var(--gold);color:var(--gold2)}
+
+.level-content{
+  width:100%;max-width:680px;margin:0 auto;
+  padding:2rem 1.5rem;flex:1;display:flex;flex-direction:column;gap:1.5rem;
+}
+
+/* ===== STEP CARDS ===== */
+.step-card{
+  background:var(--parchment);
+  border:2px solid var(--gold);
+  border-radius:14px;
+  padding:2rem 2.5rem;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+.step-title{
+  font-size:.75rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);font-family:'Heebo',sans-serif;
+  margin-bottom:.6rem;
+}
+.rabbi-badge{
+  display:inline-block;background:var(--maroon);color:#f5e6c8;
+  border-radius:20px;padding:.2rem .8rem;font-size:.9rem;
+  font-family:'Heebo',sans-serif;margin-bottom:.8rem;
+}
+.level-title{font-size:1.8rem;font-weight:900;color:var(--maroon);margin-bottom:1.2rem;line-height:1.3}
+.question-text{
+  font-size:1.2rem;color:var(--ink);line-height:1.8;
+  border-right:4px solid var(--gold);padding-right:1rem;
+  margin-bottom:1.5rem;
+}
+.answer-text{
+  font-size:1rem;color:#3a2010;line-height:1.9;font-family:'Heebo',sans-serif;
+  background:rgba(0,0,0,0.04);border-radius:8px;padding:1rem 1.2rem;
+  white-space:pre-line;
+}
+.btn-primary{
+  background:var(--maroon);color:#f5e6c8;border:none;border-radius:10px;
+  padding:.85rem 2rem;font-size:1.1rem;font-family:'Frank Ruhl Libre',serif;
+  font-weight:700;cursor:pointer;transition:background .2s,transform .1s;
+  box-shadow:0 3px 12px rgba(0,0,0,0.25);margin-top:1.2rem;align-self:flex-end;
+  display:block;width:100%;
+}
+.btn-primary:hover{background:#9a2828;transform:translateY(-1px)}
+.btn-primary:disabled{background:#a08060;cursor:not-allowed;transform:none}
+
+/* ===== GAME AREA ===== */
+.game-header{
+  font-size:1rem;color:#5a3a1a;font-family:'Heebo',sans-serif;
+  margin-bottom:1rem;font-weight:700;text-align:center;
+}
+.game-type-badge{
+  display:inline-block;background:var(--blue);color:#e0f0ff;
+  border-radius:20px;padding:.2rem .9rem;font-size:.8rem;
+  font-family:'Heebo',sans-serif;margin-bottom:.8rem;
+}
+
+/* MEMORY GAME */
+.memory-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;
+  margin:1rem 0;
+}
+.mem-card{
+  aspect-ratio:1;border-radius:10px;cursor:pointer;
+  perspective:600px;position:relative;transition:transform .1s;
+}
+.mem-card:hover{transform:scale(1.03)}
+.mem-card-inner{
+  width:100%;height:100%;position:relative;
+  transition:transform .4s;transform-style:preserve-3d;
+}
+.mem-card.flipped .mem-card-inner{transform:rotateY(180deg)}
+.mem-card-front,.mem-card-back{
+  position:absolute;width:100%;height:100%;
+  border-radius:10px;backface-visibility:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;text-align:center;padding:.4rem;
+  line-height:1.3;
+}
+.mem-card-front{
+  background:var(--maroon);color:#f5e6c8;
+  font-size:1.4rem;
+}
+.mem-card-back{
+  background:var(--parchment2);color:var(--ink);
+  border:2px solid var(--gold);transform:rotateY(180deg);
+  font-size:.9rem;font-family:'Heebo',sans-serif;
+}
+.mem-card.matched .mem-card-front{background:var(--green)}
+.mem-card.matched .mem-card-back{border-color:var(--green);background:#e8f5ef}
+
+/* FILL BLANK GAME */
+.fill-sentence{
+  font-size:1.2rem;line-height:2.2;color:var(--ink);
+  margin:1rem 0 1.5rem;text-align:center;
+}
+.blank-slot{
+  display:inline-block;min-width:90px;border-bottom:3px solid var(--maroon);
+  text-align:center;padding:.1rem .5rem;margin:0 .2rem;
+  background:rgba(122,31,31,.08);border-radius:4px 4px 0 0;
+  font-weight:700;color:var(--maroon);cursor:pointer;
+  transition:background .2s;vertical-align:middle;font-family:'Heebo',sans-serif;
+}
+.blank-slot:hover{background:rgba(122,31,31,.15)}
+.blank-slot.filled{color:var(--maroon)}
+.blank-slot.correct{background:#c8f0da;border-color:var(--green);color:var(--green)}
+.blank-slot.wrong{background:#f0c8c8;border-color:var(--red);color:var(--red);animation:shake .4s}
+.word-chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+.word-chip{
+  background:var(--blue);color:#e0f0ff;border:none;border-radius:20px;
+  padding:.4rem 1rem;font-size:1rem;cursor:pointer;font-family:'Heebo',sans-serif;
+  transition:background .15s,transform .1s;
+}
+.word-chip:hover{background:#254f7a;transform:translateY(-2px)}
+.word-chip:disabled,.word-chip.used{background:#a0b0c0;cursor:not-allowed;transform:none}
+
+/* TRUE/FALSE GAME */
+.statement-card{
+  background:var(--parchment2);border:2px solid var(--gold);
+  border-radius:10px;padding:1.5rem;text-align:center;margin:1rem 0;
+  min-height:100px;display:flex;align-items:center;justify-content:center;
+}
+.statement-text{font-size:1.15rem;line-height:1.7;font-family:'Heebo',sans-serif}
+.tf-buttons{display:flex;gap:1rem;justify-content:center;margin:.5rem 0}
+.btn-true,.btn-false{
+  flex:1;border:none;border-radius:10px;padding:.9rem;
+  font-size:1.2rem;font-weight:700;cursor:pointer;
+  font-family:'Frank Ruhl Libre',serif;transition:transform .1s,opacity .2s;
+  box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+.btn-true{background:var(--green);color:#fff}
+.btn-false{background:var(--red);color:#fff}
+.btn-true:hover{transform:translateY(-2px)}
+.btn-false:hover{transform:translateY(-2px)}
+.tf-progress{
+  display:flex;gap:.4rem;justify-content:center;margin-bottom:.8rem;
+}
+.tf-dot{
+  width:12px;height:12px;border-radius:50%;
+  background:#c8b48a;border:2px solid #a09070;
+  transition:background .3s;
+}
+.tf-dot.correct{background:var(--green)}
+.tf-dot.wrong{background:var(--red)}
+.tf-feedback{
+  height:30px;text-align:center;font-family:'Heebo',sans-serif;
+  font-weight:700;font-size:1rem;transition:opacity .3s;
+}
+.tf-feedback.correct{color:var(--green)}
+.tf-feedback.wrong{color:var(--red)}
+
+/* WORD ORDER GAME */
+.word-order-area{margin:1rem 0}
+.order-slots{
+  display:flex;flex-wrap:wrap;gap:.4rem;
+  min-height:50px;border:2px dashed var(--gold);
+  border-radius:10px;padding:.6rem;margin-bottom:1rem;
+  background:rgba(0,0,0,0.04);justify-content:center;align-items:center;
+}
+.order-slot-word{
+  background:var(--maroon);color:#f5e6c8;border-radius:20px;
+  padding:.3rem .8rem;font-size:.95rem;cursor:pointer;
+  font-family:'Heebo',sans-serif;transition:background .15s;
+}
+.order-slot-word:hover{background:#9a2828}
+.order-available{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.5rem}
+.order-chip{
+  background:var(--blue);color:#e0f0ff;border-radius:20px;
+  padding:.3rem .8rem;font-size:.95rem;cursor:pointer;
+  font-family:'Heebo',sans-serif;transition:background .15s,transform .1s;
+  border:none;
+}
+.order-chip:hover{background:#254f7a;transform:translateY(-2px)}
+.order-chip.used{background:#a0b0c0;cursor:not-allowed;transform:none}
+.order-check-btn{
+  background:var(--green);color:#fff;border:none;border-radius:10px;
+  padding:.7rem 2rem;font-size:1rem;cursor:pointer;
+  font-family:'Frank Ruhl Libre',serif;font-weight:700;
+  margin-top:.8rem;transition:background .2s;display:block;width:100%;
+}
+.order-check-btn:hover{background:#1d4d38}
+.order-feedback{
+  text-align:center;font-family:'Heebo',sans-serif;font-weight:700;
+  font-size:1rem;margin-top:.5rem;min-height:24px;
+}
+.order-feedback.correct{color:var(--green)}
+.order-feedback.wrong{color:var(--red)}
+
+/* WRITING STEP */
+.writing-intro{
+  font-family:'Heebo',sans-serif;color:#5a3a1a;margin-bottom:1.2rem;font-size:.95rem;
+}
+.write-label{
+  font-size:.85rem;font-weight:700;letter-spacing:1px;
+  font-family:'Heebo',sans-serif;color:var(--maroon);margin-bottom:.4rem;
+  display:block;
+}
+.write-field{
+  width:100%;border:2px solid #c8a870;border-radius:8px;padding:.8rem 1rem;
+  font-family:'Heebo',sans-serif;font-size:1rem;color:var(--ink);
+  background:var(--parchment2);resize:vertical;min-height:60px;
+  transition:border-color .2s;margin-bottom:1rem;
+  direction:rtl;
+}
+.write-field:focus{outline:none;border-color:var(--maroon)}
+.write-field.correct{border-color:var(--green);background:#f0f9f5}
+.write-field.wrong{border-color:var(--red);background:#fdf0f0;animation:shake .4s}
+.write-hint{
+  font-size:.8rem;color:#8a6a3a;font-family:'Heebo',sans-serif;
+  margin-top:-.8rem;margin-bottom:1rem;
+}
+.write-error{
+  color:var(--red);font-family:'Heebo',sans-serif;font-size:.9rem;
+  margin-bottom:.8rem;display:none;
+}
+.write-error.show{display:block}
+
+/* SUCCESS */
+.success-icon{font-size:4rem;text-align:center;margin-bottom:.5rem}
+.success-title{
+  font-size:2rem;font-weight:900;color:var(--maroon);text-align:center;margin-bottom:.5rem;
+}
+.success-sub{
+  font-family:'Heebo',sans-serif;color:#5a3a1a;text-align:center;margin-bottom:1.5rem;
+}
+.short-qa-review{
+  background:rgba(0,0,0,0.05);border-radius:8px;padding:1rem;
+  font-family:'Heebo',sans-serif;font-size:.9rem;color:#3a2010;
+  margin-bottom:1.5rem;border-right:3px solid var(--gold);
+}
+.short-qa-review strong{color:var(--maroon);display:block;margin-bottom:.3rem}
+
+/* ANIMATIONS */
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+@keyframes pop{
+  0%{transform:scale(.8);opacity:0}
+  80%{transform:scale(1.05)}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes celebrate{
+  0%{transform:scale(.9) rotate(-2deg)}
+  50%{transform:scale(1.02) rotate(1deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+.pop{animation:pop .3s ease-out}
+.celebrate{animation:celebrate .5s ease-out}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+  .memory-grid{grid-template-columns:repeat(4,1fr);gap:.4rem}
+  .mem-card-back{font-size:.75rem}
+  .step-card{padding:1.2rem 1rem}
+  .level-title{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<div id="home" class="screen active">
+  <div class="card">
+    <div style="font-size:3rem;margin-bottom:.5rem">📖</div>
+    <h1>הגדה של פסח</h1>
+    <p class="subtitle">משחק לימוד — ×›×™ הגדה נלמדת מתוך חוויה</p>
+    <div class="progress-overview" id="prog-dots"></div>
+    <div class="home-stats" id="home-stats"></div>
+    <button class="btn-start" onclick="startGame()">▶ המשך / התחל</button>
+  </div>
+</div>
+
+<!-- LEVEL SCREEN -->
+<div id="level-screen" class="screen">
+  <div class="top-bar">
+    <button class="btn-home" onclick="goHome()">🏠 בית</button>
+    <span class="section-label" id="top-section"></span>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="top-progress"></div>
+    </div>
+    <span class="level-num" id="top-level"></span>
+  </div>
+  <div class="level-content" id="level-content"></div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const LEVELS = [
+  // 1
+  {id:1,section:"🍷 קדש",title:"חירות מתחילה בזהות",rabbi:'מהר"ל',
+   question:"למה פותחים את ליל הסדר בקידוש — בהכרזה — ולא מתחילים ישר בסיפור יציאת מצרים?",
+   longAnswer:`המהר"ל מפראג מסביר שקידוש איננו רק ברכה על היין, אלא הכרזה על הזהות שלנו. בקידוש אנחנו אומרים שה' קידש אותנו ובחר בנו, כלומר — אנחנו שייכים לו.\nלפני שמתחילים לספר מה קרה במצרים, אנחנו קודם מגדירים מי אנחנו. כי יציאה מעבדות איננה בהכרח חירות. אדם יכול לצאת ממצרים ועדיין להרגיש אבוד.\nלפי המהר"ל, חירות אמיתית מתחילה רק כאשר אדם יודע מי הוא ולאן הוא שייך. לכן הסדר מתחיל בקידוש — קודם זהות, ורק אחר כך סיפור הגאולה.`,
+   shortQ:`מה מלמד הקידוש על חירות?`,
+   shortA:`המהר"ל מסביר שקידוש מלמד שחירות אמיתית מתחילה בזהות — לדעת שאנחנו שייכים לה'.`,
+   gameType:"memory",
+   gameData:{pairs:[["קידוש","הכרזת זהות"],["חירות","שייכות"],['מהר"ל',"פראג"],["גאולה","זהות תחילה"]]}
+  },
+  // 2
+  {id:2,section:"🚿 אורחץ",title:"כוח השאלה",rabbi:'רמב"ם',
+   question:"למה בליל הסדר עושים פעולות מוזרות, כמו נטילת ידיים בלי ברכה?",
+   longAnswer:`הרמב"ם כותב שעושים פעולות לא רגילות בליל הסדר כדי שהילדים ישאלו שאלות. כלומר, המטרה של הסדר איננה רק לספר סיפור, אלא ליצור מצב של סקרנות וחיפוש.\nאבל יש כאן עומק נוסף: התורה לא רוצה רק שנדע תשובות, אלא שנלמד לשאול. אדם ששואל — מחפש. אדם שמחפש — בונה הבנה עמוקה יותר.\nלפי הרמב"ם, כל המבנה של הסדר נועד לשבור את השגרה, כדי לעורר מחשבה אמיתית.`,
+   shortQ:`למה עושים פעולות מוזרות בליל הסדר?`,
+   shortA:`הרמב"ם מסביר שעושים זאת כדי לעורר שאלות, כי אמונה נבנית מתוך חיפוש.`,
+   gameType:"fill_blank",
+   gameData:{
+     segments:['הרמב"ם מסביר שעושים זאת כדי לעורר ',{blank:"שאלות"},', כי אמונה נבנית מתוך ',{blank:"חיפוש"},'.'],
+     options:["שאלות","חיפוש","תפילה","לימוד"]
+   }
+  },
+  // 3
+  {id:3,section:"🚿 אורחץ",title:"הכנה נסתרת",rabbi:"רב הוטנר",
+   question:"מה מלמד אותנו אורחץ שנעשה בלי ברכה?",
+   longAnswer:`רב הוטנר מסביר שיש שני סוגים של תהליכים: כאלה שנראים לעין, וכאלה שמתרחשים בהסתר. בדרך כלל אנחנו מעריכים רק את התוצאה הגלויה, אבל האמת היא שהדברים הכי עמוקים קורים דווקא בשלב ההכנה.\nאורחץ הוא שלב שאין בו ברכה, אין בו דיבור, והוא נראה כמעט חסר משמעות. אבל דווקא בגלל זה הוא מלמד יסוד חשוב: לפני כל שינוי גדול יש תהליך פנימי ושקט.\nכמו זרע שנטמן באדמה — הרבה לפני שרואים צמיחה, מתרחש תהליך עמוק ונסתר.`,
+   shortQ:`מה מלמד אותנו אורחץ?`,
+   shortA:`רב הוטנר מלמד שהשלבים הכי חשובים הם ההכנה הנסתרת לפני התוצאה.`,
+   gameType:"true_false",
+   gameData:{statements:[
+     {text:"אורחץ נעשה בלי ברכה",correct:true},
+     {text:"הכנה נסתרת חשובה כמו התוצאה הגלויה",correct:true},
+     {text:"רב הוטנר מדבר על כוח הדיבור בסדר",correct:false},
+     {text:"הזרע גדל מעל האדמה בצורה גלויה",correct:false}
+   ]}
+  },
+  // 4
+  {id:4,section:"🥬 כרפס",title:"להתחיל מהכאב",rabbi:'הגר"א',
+   question:"למה מתחילים את הסדר בזכר לדמעות במצרים?",
+   longAnswer:`הגר"א מסביר שטבילת הכרפס במי מלח היא זכר לדמעות של בני ישראל במצרים. זה נראה לא מתאים לפתיחה של לילה של גאולה ושמחה.\nאבל המסר הוא עמוק: אי אפשר להבין גאולה בלי להבין את הסבל שקדם לה. אם מתחילים ישר מהניסים — מפספסים את המשמעות.\nהגאולה איננה ניתוק מהעבר, אלא תהליך שצומח מתוך הקושי. ולכן הסדר מתחיל דווקא מהדמעות.`,
+   shortQ:`למה מתחילים מהדמעות?`,
+   shortA:`הגר"א מסביר שצריך לזכור את הסבל כדי להבין את הגאולה.`,
+   gameType:"word_order",
+   gameData:{answer:'הגר"א מסביר שצריך לזכור את הסבל כדי להבין את הגאולה.'}
+  },
+  // 5
+  {id:5,section:"🥬 כרפס",title:"משמעות בדברים קטנים",rabbi:"רב דסלר",
+   question:"למה פעולה קטנה כמו כרפס כל כך משמעותית?",
+   longAnswer:`רב דסלר מסביר שביהדות אין דבר קטן באמת. כל פעולה, אפילו הפשוטה ביותר, יכולה להיות מלאה במשמעות.\nכרפס הוא פעולה קטנה מאוד — אכילת ירק. אבל דווקא דרכה אנחנו נכנסים לעולם שלם של זיכרון, רגש ומחשבה.\nזה מלמד שהעומק לא תלוי בגודל המעשה, אלא בכוונה ובמשמעות שמכניסים לתוכו.`,
+   shortQ:`מה מלמד אותנו כרפס?`,
+   shortA:`רב דסלר מלמד שגם פעולה קטנה יכולה להיות מלאה במשמעות.`,
+   gameType:"fill_blank",
+   gameData:{
+     segments:["רב דסלר מלמד שגם פעולה ",{blank:"קטנה"}," יכולה להיות מלאה ב",{blank:"משמעות"},"."],
+     options:["קטנה","משמעות","גדולה","ברכה"]
+   }
+  },
+  // 6
+  {id:6,section:"🍞 יחץ",title:"שבירה שמביאה צמיחה",rabbi:"קוצקר",
+   question:"למה שוברים את המצה באמצע הסדר?",
+   longAnswer:`הרבי מקוצק מלמד שדווקא דבר שבור יכול לצמוח. כאשר אדם חושב שהוא שלם, אין לו מקום להתקדם. אבל כאשר הוא מזהה את החסרון — מתחילה תנועה של שינוי.\nשבירת המצה היא לא רק פעולה טכנית, אלא מסר עמוק: הגאולה מתחילה מהכרה בחסרון, לא מהשלמות.\nזהו רגע שמלמד אותנו שהשבירה היא לא סוף — אלא התחלה.`,
+   shortQ:`למה שוברים את המצה?`,
+   shortA:`הרבי מקוצק מלמד שצמיחה מתחילה מתוך חסרון ושבירה.`,
+   gameType:"memory",
+   gameData:{pairs:[["שבירה","צמיחה"],["חסרון","שינוי"],["מצה שבורה","התחלה"],["שלמות","עצירה"]]}
+  },
+  // 7
+  {id:7,section:"🍞 יחץ",title:"הגאולה שעדיין נסתרת",rabbi:"שפת אמת",
+   question:"למה מחביאים את האפיקומן?",
+   longAnswer:`הספת אמת מסביר שהחלק הגדול של המצה מוסתר כדי ללמד שעיקר הגאולה עדיין לא התגלה. אנחנו חיים בתוך תהליך — לא בסופו.\nמה שאנחנו רואים עכשיו הוא רק חלק מהתמונה. כמו האפיקומן, שהולך ונגלה רק בסוף — כך גם הגאולה השלמה.\nהמסר הוא לחיות עם אמונה גם כשלא רואים את כל התמונה.`,
+   shortQ:`מה מסמל האפיקומן?`,
+   shortA:`הספת אמת מלמד שהגאולה השלמה עדיין נסתרת ותתגלה רק בסוף.`,
+   gameType:"true_false",
+   gameData:{statements:[
+     {text:"האפיקומן מוסתר עד סוף הסדר",correct:true},
+     {text:"הספת אמת מדבר על גאולה עתידית שעדיין לא הגיעה",correct:true},
+     {text:"הגאולה כבר הושלמה לחלוטין",correct:false},
+     {text:"האפיקומן מייצג את הסבל במצרים",correct:false}
+   ]}
+  },
+  // 8
+  {id:8,section:"📖 מגיד",title:"הא לחמא עניא — חירות זה נתינה",rabbi:'רמב"ם',
+   question:"למה פותחים את מגיד בהזמנה לעניים?",
+   longAnswer:`הרמב"ם כותב שאין שמחה אמיתית בלי לשתף אחרים, במיוחד את העניים. אם אדם יושב לסעודת חג ולא דואג לאחרים — זו לא שמחה של מצווה.\nלכן אנחנו פותחים את ההגדה בהזמנה — "כל דכפין ייתי וייכול". זה מלמד שחירות איננה רק מצב אישי, אלא אחריות לאחרים.\nאדם חופשי באמת הוא אדם שיכול לתת.`,
+   shortQ:`מה מלמדת ההזמנה לעניים?`,
+   shortA:`הרמב"ם מלמד שחירות אמיתית היא היכולת לדאוג לאחרים.`,
+   gameType:"word_order",
+   gameData:{answer:'הרמב"ם מלמד שחירות אמיתית היא היכולת לדאוג לאחרים.'}
+  },
+  // 9
+  {id:9,section:"📖 מגיד",title:"מה נשתנה — ללמוד לשאול",rabbi:'רמב"ם',
+   question:"למה השאלות הן מרכז הסדר?",
+   longAnswer:`הרמב"ם כותב שגם אדם שלומד לבד צריך לשאול שאלות. זה מראה שהמטרה אינה רק להעביר מידע, אלא לפתח חשיבה.\nשאלה היא התחלה של עומק. כשאדם שואל — הוא לא מקבל דברים כמובן מאליו. הוא נכנס פנימה.\nלכן הסדר בנוי על שאלות — כדי להפוך את הלילה ללילה של חיפוש.`,
+   shortQ:`למה חשוב לשאול?`,
+   shortA:`הרמב"ם מלמד ששאלות הן הדרך להגיע להבנה עמוקה.`,
+   gameType:"fill_blank",
+   gameData:{
+     segments:['הרמב"ם מלמד ש',{blank:"שאלות"},' הן הדרך להגיע ל',{blank:"הבנה"},' עמוקה.'],
+     options:["שאלות","הבנה","תשובות","ידיעה"]
+   }
+  },
+  // 10
+  {id:10,section:"📖 מגיד",title:"עבדים היינו — יסוד האמונה",rabbi:'רמב"ן',
+   question:"למה יציאת מצרים כל כך מרכזית ביהדות?",
+   longAnswer:`הרמב"ן מסביר שיציאת מצרים היא ההוכחה שה' מנהיג את העולם. היא מראה שהטבע איננו מקרי, אלא חלק מהנהגה אלוקית.\nלכן התורה חוזרת שוב ושוב על הסיפור הזה — כדי לבסס אמונה. לא רק לדעת — אלא להרגיש.\nהסיפור הוא לא היסטוריה, אלא יסוד של חיים יהודיים.`,
+   shortQ:`למה יציאת מצרים חשובה כל כך?`,
+   shortA:`הרמב"ן מסביר שהיא מוכיחה שה' מנהיג את העולם.`,
+   gameType:"memory",
+   gameData:{pairs:[["יציאת מצרים","הוכחת אמונה"],["ה'","מנהיג העולם"],["טבע","לא מקרי"],["תורה","חוזרת על הסיפור"]]}
+  },
+  // 11
+  {id:11,section:"📖 מגיד",title:"בכל דור ודור",rabbi:'רמב"ם',
+   question:"למה צריך לראות את עצמנו כאילו יצאנו ממצרים?",
+   longAnswer:`הרמב"ם כותב שכל אדם חייב לראות את עצמו כאילו הוא יצא ממצרים. כלומר — זה לא סיפור על "הם", אלא על "אנחנו".\nהמטרה היא לא רק לזכור, אלא לחוות. להפוך את הסיפור לחלק מהזהות האישית.\nרק כך יציאת מצרים הופכת ממשהו רחוק — למשהו חי.`,
+   shortQ:`איך צריך לראות את יציאת מצרים?`,
+   shortA:`הרמב"ם מלמד שצריך לראות את עצמנו כאילו אנחנו יצאנו ממצרים.`,
+   gameType:"true_false",
+   gameData:{statements:[
+     {text:"הרמב\"ם אומר שהסיפור הוא על ׳אנחנו׳ ולא רק על ׳הם׳",correct:true},
+     {text:"המטרה היא לחוות את הסיפור, לא רק לזכור",correct:true},
+     {text:"מספיק לזכור שאבותינו יצאו ממצרים",correct:false},
+     {text:"הסיפור הוא היסטוריה רחוקה שאינה נוגעת לנו",correct:false}
+   ]}
+  },
+  // 12
+  {id:12,section:"👦 ארבעה בנים",title:"לדבר לכל אחד",rabbi:'מלבי"ם',
+   question:"למה התורה מתארת ארבעה בנים שונים עם שאלות שונות?",
+   longAnswer:`המלבי"ם מסביר שהתורה מלמדת עיקרון יסודי בחינוך: אין דרך אחת שמתאימה לכולם. כל אדם חושב אחרת, שואל אחרת, ומבין אחרת — ולכן גם התשובה צריכה להיות שונה.\nהחכם מחפש עומק, ולכן מקבל תשובה מפורטת. התם צריך פשטות. והבן שאינו יודע לשאול — צריך שמישהו יפתח לו את הדרך.\nהמסר הוא שחינוך אמיתי הוא לא "להגיד את אותו דבר לכולם", אלא להבין מי עומד מולך.`,
+   shortQ:`מה מלמדים ארבעת הבנים?`,
+   shortA:`המלבי"ם מלמד שצריך לדבר לכל אדם בדרך שמתאימה לו.`,
+   gameType:"word_order",
+   gameData:{answer:'המלבי"ם מלמד שצריך לדבר לכל אדם בדרך שמתאימה לו.'}
+  },
+  // 13
+  {id:13,section:"👦 ארבעה בנים",title:"אף אחד לא בחוץ",rabbi:"הרבי מליובאוויטש",
+   question:"למה בכלל מדברים עם הבן הרשע?",
+   longAnswer:`הרבי מליובאוויטש מסביר שגם הבן הרשע, שנראה כאילו הוא מוציא את עצמו מהכלל, עדיין יושב סביב שולחן הסדר. עצם זה שהוא שואל — מראה שהוא חלק.\nהתורה לא מוותרת עליו. היא פונה אליו, עונה לו, ומכניסה אותו לתוך הסיפור. המסר הוא שאין יהודי שנמצא מחוץ למסגרת.\nגם מי שנראה רחוק — עדיין שייך.`,
+   shortQ:`מה מלמד הבן הרשע?`,
+   shortA:`הרבי מלמד שאף יהודי לא יוצא מהכלל — כולם שייכים.`,
+   gameType:"fill_blank",
+   gameData:{
+     segments:["הרבי מלמד שאף יהודי לא ",{blank:"יוצא"}," מהכלל — כולם ",{blank:"שייכים"},"."],
+     options:["יוצא","שייכים","נכנס","חיצוניים"]
+   }
+  },
+  // 14
+  {id:14,section:"📖 מגיד",title:"מעשה בבני ברק — אין סוף לעומק",rabbi:'חז"ל',
+   question:"למה החכמים ישבו כל הלילה וסיפרו ביציאת מצרים?",
+   longAnswer:`חז"ל מתארים שחכמים גדולים ישבו כל הלילה ודיברו ביציאת מצרים עד הבוקר. זה מלמד שיציאת מצרים איננה סיפור פשוט עם התחלה וסוף, אלא נושא עמוק שאין לו גבול.\nגם מי שכבר יודע — יכול להעמיק עוד ועוד. התורה איננה רק ידע, אלא עולם של עומק שאפשר לחיות בו כל החיים.`,
+   shortQ:`מה מלמד הסיפור על החכמים?`,
+   shortA:`חז"ל מלמדים שיציאת מצרים היא נושא שאפשר להעמיק בו בלי סוף.`,
+   gameType:"true_false",
+   gameData:{statements:[
+     {text:"החכמים ישבו ולמדו כל הלילה עד הבוקר",correct:true},
+     {text:"יציאת מצרים היא נושא עמוק שאין לו גבול",correct:true},
+     {text:"החכמים סיימו ללמוד לפני חצות",correct:false},
+     {text:"רק מי שלא יודע צריך ללמוד על יציאת מצרים",correct:false}
+   ]}
+  },
+  // 15
+  {id:15,section:"📖 מגיד",title:"הלילה והאמונה",rabbi:'מהר"ל',
+   question:"למה הסדר מתקיים דווקא בלילה?",
+   longAnswer:`המהר"ל מסביר שהלילה מסמל מצב שבו הדברים אינם ברורים. בחושך — לא רואים את הכל. דווקא במצב כזה מתגלה האמונה.\nכאשר הכל ברור — אין צורך באמונה. אבל כאשר יש חושך, חוסר ודאות — אז האדם צריך להאמין.\nלכן הסדר מתקיים בלילה, כדי ללמד שהאמונה איננה תלויה במה שרואים.`,
+   shortQ:`מה מסמל הלילה?`,
+   shortA:`המהר"ל מלמד שהלילה מסמל אמונה גם כשלא רואים הכל.`,
+   gameType:"memory",
+   gameData:{pairs:[["לילה","חושך"],["חושך","אמונה"],["ודאות","ידיעה"],["ספק","צורך באמונה"]]}
+  },
+  // 16
+  {id:16,section:"🌾 ארמי אובד אבי",title:"להבין את הדרך",rabbi:"ההגדה",
+   question:"למה מתחילים את הסיפור מההתחלה הרחוקה?",
+   longAnswer:`ההגדה מלמדת שלא מספיק לספר רק את הרגע של הגאולה. כדי להבין באמת, צריך לראות את כל הדרך — מהשורש ועד התוצאה.\nהסיפור מתחיל עוד לפני מצרים, כדי להראות שהגאולה היא חלק מתהליך ארוך, לא אירוע מבודד.\nהמסר הוא שהחיים אינם רק רגעים בודדים — אלא תהליך מתמשך.`,
+   shortQ:`למה מתחילים מההתחלה?`,
+   shortA:`כדי להבין את הגאולה, צריך לראות את כל התהליך מהשורש.`,
+   gameType:"fill_blank",
+   gameData:{
+     segments:["כדי להבין את ",{blank:"הגאולה"},", צריך לראות את כל התהליך מ",{blank:"השורש"},"."],
+     options:["הגאולה","השורש","הסיפור","הסוף"]
+   }
+  },
+  // 17
+  {id:17,section:"🩸 עשר מכות",title:"שליטה מלאה",rabbi:'רמב"ן',
+   question:"מה הייתה המטרה של עשר המכות?",
+   longAnswer:`הרמב"ן מסביר שעשר המכות לא היו רק עונש למצרים, אלא גילוי של הנהגת ה' בעולם. כל מכה הראתה תחום אחר שבו ה' שולט — מים, אדמה, בעלי חיים, שמים.\nהמכות הראו שאין דבר שמתרחש במקרה. הכל מכוון, הכל מנוהל.\nזה היה שיעור לא רק למצרים — אלא גם לעם ישראל, כדי לבסס אמונה עמוקה.`,
+   shortQ:`מה הראו המכות?`,
+   shortA:`הרמב"ן מלמד שהמכות הראו שה' שולט בכל דבר בעולם.`,
+   gameType:"word_order",
+   gameData:{answer:'הרמב"ן מלמד שהמכות הראו שה\' שולט בכל דבר בעולם.'}
+  },
+  // 18
+  {id:18,section:"🩸 עשר מכות",title:"להפחית מהשמחה",rabbi:"אבודרהם",
+   question:"למה מורידים טיפות יין בזמן המכות?",
+   longAnswer:`האבודרהם מסביר שאנחנו מורידים מהיין כדי להראות שהשמחה שלנו אינה שלמה. אמנם אנחנו שמחים על הישועה שלנו, אבל אי אפשר לשמוח לגמרי כשאחרים סובלים — אפילו אם הם אויבים.\nזה מלמד רגישות מוסרית עמוקה: שמחה יהודית איננה שמחה על חשבון אחרים.`,
+   shortQ:`למה מורידים מהיין?`,
+   shortA:`האבודרהם מלמד שהשמחה שלנו לא שלמה כשיש סבל לאחרים.`,
+   gameType:"true_false",
+   gameData:{statements:[
+     {text:"מורידים טיפות יין בזמן המכות",correct:true},
+     {text:"שמחה יהודית אינה שמחה על חשבון אחרים",correct:true},
+     {text:"הורדת הטיפות היא לכבוד פרעה",correct:false},
+     {text:"אנחנו שמחים לגמרי על כל הסבל שנגרם למצרים",correct:false}
+   ]}
+  },
+  // 19
+  {id:19,section:"🎵 דיינו",title:"להעריך כל שלב",rabbi:"ספורנו",
+   question:"מה הרעיון של דיינו?",
+   longAnswer:`הספורנו מסביר שדיינו מלמד שכל שלב בדרך היה בעל ערך בפני עצמו. גם אם ה' היה עושה רק חלק מהדברים — זה כבר היה משמעותי.\nאנחנו רגילים להסתכל רק על התוצאה הסופית, אבל התורה מלמדת להעריך גם את הדרך.\nכל שלב הוא מתנה.`,
+   shortQ:`מה מלמד דיינו?`,
+   shortA:`הספורנו מלמד שצריך להעריך כל שלב בדרך, לא רק את התוצאה.`,
+   gameType:"fill_blank",
+   gameData:{
+     segments:["הספורנו מלמד שצריך להעריך כל ",{blank:"שלב"}," בדרך, לא רק את ",{blank:"התוצאה"},"."],
+     options:["שלב","התוצאה","רגע","ההתחלה"]
+   }
+  },
+  // 20
+  {id:20,section:"🔁 בכל דור ודור",title:"חוויה אישית",rabbi:'רמב"ם',
+   question:"למה צריך לראות את עצמנו כאילו יצאנו ממצרים?",
+   longAnswer:`הרמב"ם כותב שהאדם חייב לראות את עצמו כאילו הוא יצא ממצרים, לא רק אבותיו. זה אומר שהסיפור אינו היסטוריה רחוקה — אלא חלק מהזהות האישית שלנו.\nכאשר אדם מרגיש שהוא עצמו יצא — הסיפור נהיה חי.\nזה הופך את האמונה ממשהו תיאורטי — למשהו אישי.`,
+   shortQ:`איך צריך לראות את הסיפור?`,
+   shortA:`הרמב"ם מלמד שצריך לראות את עצמנו כאילו אנחנו יצאנו ממצרים.`,
+   gameType:"memory",
+   gameData:{pairs:[["בכל דור","חוויה אישית"],["אנחנו","לא רק אבות"],["אמונה","חיה ואישית"],["ממצרים","יצאנו אנחנו"]]}
+  },
+  // 21
+  {id:21,section:"🙌 הלל",title:"תגובה של הבנה",rabbi:"רב סולובייצ'יק",
+   question:"למה אומרים הלל אחרי הסיפור?",
+   longAnswer:`רב סולובייצ'יק מסביר שכאשר אדם מבין באמת מה ה' עשה עבורו — התגובה הטבעית היא הודיה. הלל איננו רק שירה, אלא ביטוי של הבנה עמוקה.\nכאשר הסיפור נשאר חיצוני — אין תגובה. אבל כאשר הוא נכנס פנימה — נולדת הודיה.`,
+   shortQ:`למה אומרים הלל?`,
+   shortA:`רב סולובייצ'יק מלמד שהבנה אמיתית מובילה להודיה.`,
+   gameType:"true_false",
+   gameData:{statements:[
+     {text:"הלל אומרים אחרי סיפור יציאת מצרים",correct:true},
+     {text:"הבנה עמוקה מביאה לשירה והודיה",correct:true},
+     {text:"הלל הוא רק שירה ואין בו משמעות נוספת",correct:false},
+     {text:"כשהסיפור נשאר חיצוני, מרגישים הכי הרבה הודיה",correct:false}
+   ]}
+  },
+  // 22
+  {id:22,section:"🍽️ מוציא מצה",title:"מצה — פשטות",rabbi:'מהר"ל',
+   question:"למה מצה היא פשוטה כל כך?",
+   longAnswer:`המהר"ל מסביר שהמצה מסמלת פשטות — בלי תוספות, בלי התנפחות. חמץ מסמל גאווה והתפשטות, ואילו מצה מסמלת נקיות ופשטות.\nביציאת מצרים, עם ישראל נדרש להתנתק מכל המורכבויות ולהתחבר למהות הפשוטה שלו.`,
+   shortQ:`מה מסמלת המצה?`,
+   shortA:`המהר"ל מלמד שהמצה מסמלת פשטות ונקיות.`,
+   gameType:"fill_blank",
+   gameData:{
+     segments:['המהר"ל מלמד שהמצה מסמלת ',{blank:"פשטות"},' ו',{blank:"נקיות"},'.'],
+     options:["פשטות","נקיות","גאווה","שמחה"]
+   }
+  },
+  // 23
+  {id:23,section:"🥬 מרור",title:"לזכור גם בתוך החירות",rabbi:'רמב"ן',
+   question:"למה אוכלים מרור גם אחרי שיצאנו ממצרים?",
+   longAnswer:`הרמב"ן מסביר שאכילת המרור היא זכר לסבל, כדי שלא נשכח מאיפה באנו. גם בתוך החירות, יש צורך לזכור את הקושי.\nזה שומר על ענווה ועל הערכה למה שיש.`,
+   shortQ:`למה אוכלים מרור?`,
+   shortA:`הרמב"ן מלמד שצריך לזכור את הסבל גם בתוך החירות.`,
+   gameType:"true_false",
+   gameData:{statements:[
+     {text:"אוכלים מרור כזכר לסבל במצרים",correct:true},
+     {text:"זכירת הקושי שומרת על ענווה",correct:true},
+     {text:"אוכלים מרור כי טעמו טוב",correct:false},
+     {text:"בתוך החירות אין צורך לזכור את הסבל",correct:false}
+   ]}
+  },
+  // 24
+  {id:24,section:"🥪 כורך",title:"לשלב יחד",rabbi:"הלל הזקן",
+   question:"למה הלל היה כורך מצה ומרור יחד?",
+   longAnswer:`הלל הזקן היה אוכל מצה ומרור יחד כדי להראות שהגאולה והקושי קשורים זה בזה. אין גאולה בלי קושי, ואין קושי בלי תקווה לגאולה.\nזה שילוב של שני הפכים — שמייצר הבנה עמוקה יותר של המציאות.`,
+   shortQ:`מה מלמד כורך?`,
+   shortA:`הלל מלמד שהקושי והגאולה קשורים זה בזה.`,
+   gameType:"memory",
+   gameData:{pairs:[["מצה","גאולה"],["מרור","קושי"],["כורך","שילוב"],["הלל הזקן","קשר בין הפכים"]]}
+  },
+  // 25
+  {id:25,section:"🍽️ שולחן עורך",title:"קדושה בתוך האכילה",rabbi:"הרב קוק",
+   question:"מה מיוחד באכילה בליל הסדר?",
+   longAnswer:`הרב קוק מסביר שאכילה בליל הסדר איננה רק צורך גופני, אלא יכולה להיות מעשה רוחני. כאשר אוכלים מתוך מודעות — האכילה עצמה הופכת לחלק מהקדושה.\nזה מלמד שאפילו פעולות יומיומיות יכולות להיות מחוברות לרוחניות.`,
+   shortQ:`מה מיוחד באכילה בליל הסדר?`,
+   shortA:`הרב קוק מלמד שאכילה יכולה להיות מעשה של קדושה.`,
+   gameType:"fill_blank",
+   gameData:{
+     segments:["הרב קוק מלמד ש",{blank:"אכילה"}," יכולה להיות מעשה של ",{blank:"קדושה"},"."],
+     options:["אכילה","קדושה","תפילה","שמחה"]
+   }
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  currentLevel: 0,    // 0-based index
+  step: 'home',       // home | intro | study | game | write | success
+  progress: [],       // array of completed level ids
+  gameState: {}
+};
+
+function saveProgress(){
+  localStorage.setItem('haggadah_progress', JSON.stringify(state.progress));
+}
+function loadProgress(){
+  const p = localStorage.getItem('haggadah_progress');
+  if(p) state.progress = JSON.parse(p);
+  // find first incomplete
+  for(let i=0;i<LEVELS.length;i++){
+    if(!state.progress.includes(LEVELS[i].id)){
+      state.currentLevel = i;
+      break;
+    }
+    if(i===LEVELS.length-1) state.currentLevel = LEVELS.length-1;
+  }
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  showScreen('home');
+  renderHome();
+}
+
+function startGame(){
+  // find first incomplete
+  for(let i=0;i<LEVELS.length;i++){
+    if(!state.progress.includes(LEVELS[i].id)){
+      state.currentLevel = i;
+      break;
+    }
+  }
+  showLevel(state.currentLevel,'intro');
+}
+
+function showLevel(idx, step){
+  state.currentLevel = idx;
+  state.step = step;
+  showScreen('level-screen');
+  const lvl = LEVELS[idx];
+  // top bar
+  document.getElementById('top-section').textContent = lvl.section;
+  document.getElementById('top-level').textContent = `שלב ${idx+1} / ${LEVELS.length}`;
+  document.getElementById('top-progress').style.width = ((idx+1)/LEVELS.length*100)+'%';
+  // render step
+  renderStep(lvl, step);
+}
+
+function nextStep(){
+  const lvl = LEVELS[state.currentLevel];
+  const steps = ['intro','study','game','write','success'];
+  const cur = steps.indexOf(state.step);
+  if(cur < steps.length-1){
+    showLevel(state.currentLevel, steps[cur+1]);
+  }
+}
+
+// ============================================================
+// RENDER STEPS
+// ============================================================
+function renderStep(lvl, step){
+  const c = document.getElementById('level-content');
+  c.innerHTML = '';
+  if(step==='intro') renderIntro(lvl,c);
+  else if(step==='study') renderStudy(lvl,c);
+  else if(step==='game') renderGame(lvl,c);
+  else if(step==='write') renderWrite(lvl,c);
+  else if(step==='success') renderSuccess(lvl,c);
+}
+
+function renderIntro(lvl,c){
+  c.innerHTML = `
+    <div class="step-card pop">
+      <div class="step-title">שלב ${lvl.id} מתוך ${LEVELS.length}</div>
+      <div style="font-size:2.5rem;margin-bottom:.5rem">${lvl.section.split(' ')[0]}</div>
+      <div style="font-size:.95rem;color:var(--gold);font-family:'Heebo',sans-serif;font-weight:700;margin-bottom:.3rem">${lvl.section.split(' ').slice(1).join(' ')}</div>
+      <div class="level-title">${lvl.title}</div>
+      <span class="rabbi-badge">${lvl.rabbi}</span>
+      <div class="question-text">${lvl.question}</div>
+      <button class="btn-primary" onclick="nextStep()">קרא את התשובה ←</button>
+    </div>`;
+}
+
+function renderStudy(lvl,c){
+  c.innerHTML = `
+    <div class="step-card pop">
+      <div class="step-title">📖 לימוד</div>
+      <div class="level-title">${lvl.title}</div>
+      <div class="question-text">${lvl.question}</div>
+      <div class="answer-text">${lvl.longAnswer}</div>
+      <button class="btn-primary" onclick="nextStep()" style="margin-top:1.5rem">הבנתי — למשחק ←</button>
+    </div>`;
+}
+
+function renderGame(lvl,c){
+  const gameNames = {memory:'🃏 משחק זיכרון',fill_blank:'✏️ השלם את המשפט',true_false:'✔️ אמת או שקר',word_order:'🔀 סדר את המילים'};
+  const wrapper = document.createElement('div');
+  wrapper.className = 'step-card pop';
+  wrapper.innerHTML = `<div class="step-title">🎮 משחק</div>
+    <span class="game-type-badge">${gameNames[lvl.gameType]}</span>
+    <div class="game-header">${lvl.shortQ}</div>`;
+  c.appendChild(wrapper);
+  if(lvl.gameType==='memory') renderMemory(lvl, wrapper);
+  else if(lvl.gameType==='fill_blank') renderFillBlank(lvl, wrapper);
+  else if(lvl.gameType==='true_false') renderTrueFalse(lvl, wrapper);
+  else if(lvl.gameType==='word_order') renderWordOrder(lvl, wrapper);
+}
+
+function renderWrite(lvl,c){
+  c.innerHTML = `
+    <div class="step-card pop">
+      <div class="step-title">✍️ כתיבה לחיזוק</div>
+      <div class="level-title" style="font-size:1.3rem;margin-bottom:.8rem">כתוב בכתב ידך</div>
+      <p class="writing-intro">כדי לעבור לשלב הבא, כתוב בעצמך את השאלה ואת התשובה הקצרה. כתיבה מחזקת את הזיכרון!</p>
+      <label class="write-label">השאלה</label>
+      <textarea id="write-q" class="write-field" placeholder="כתוב כאן את השאלה..." rows="2"></textarea>
+      <label class="write-label">התשובה</label>
+      <textarea id="write-a" class="write-field" placeholder="כתוב כאן את התשובה..." rows="3"></textarea>
+      <div class="write-error" id="write-err">⚠️ יש לכתוב את השאלה והתשובה לפני שממשיכים.</div>
+      <button class="btn-primary" onclick="checkWrite()">בדוק ←</button>
+    </div>`;
+}
+
+function checkWrite(){
+  const q = document.getElementById('write-q').value.trim();
+  const a = document.getElementById('write-a').value.trim();
+  const lvl = LEVELS[state.currentLevel];
+  const err = document.getElementById('write-err');
+  const qField = document.getElementById('write-q');
+  const aField = document.getElementById('write-a');
+
+  if(q.length < 5 || a.length < 5){
+    err.textContent = '⚠️ יש לכתוב את השאלה והתשובה לפני שממשיכים.';
+    err.classList.add('show');
+    return;
+  }
+  const qOk = fuzzyMatch(q, lvl.shortQ);
+  const aOk = fuzzyMatch(a, lvl.shortA);
+  if(!qOk){
+    qField.classList.add('wrong');
+    setTimeout(()=>qField.classList.remove('wrong'),600);
+    err.textContent = '⚠️ השאלה לא מדויקת מספיק. נסה שוב.';
+    err.classList.add('show');
+    return;
+  }
+  if(!aOk){
+    aField.classList.add('wrong');
+    setTimeout(()=>aField.classList.remove('wrong'),600);
+    err.textContent = '⚠️ התשובה לא מדויקת מספיק. נסה שוב.';
+    err.classList.add('show');
+    return;
+  }
+  qField.classList.add('correct');
+  aField.classList.add('correct');
+  err.classList.remove('show');
+  // mark complete
+  if(!state.progress.includes(lvl.id)){
+    state.progress.push(lvl.id);
+    saveProgress();
+  }
+  setTimeout(()=>nextStep(), 700);
+}
+
+function fuzzyMatch(userText, correctText){
+  const norm = t => t.replace(/[\u05B0-\u05C7]/g,'')
+                      .replace(/[״׳"',.!?—–\-]/g,' ')
+                      .replace(/\s+/g,' ').trim().toLowerCase();
+  const words = s => norm(s).split(' ').filter(w=>w.length>2);
+  const uw = words(userText);
+  const cw = words(correctText);
+  if(uw.length < 2) return false;
+  let hits = 0;
+  for(const w of cw){
+    if(uw.some(u=>u===w||u.includes(w)||w.includes(u))) hits++;
+  }
+  return hits/cw.length >= 0.6;
+}
+
+function renderSuccess(lvl,c){
+  const isLast = state.currentLevel === LEVELS.length-1;
+  c.innerHTML = `
+    <div class="step-card celebrate">
+      <div class="success-icon">⭐</div>
+      <div class="success-title">כל הכבוד!</div>
+      <div class="success-sub">השלמת את שלב ${lvl.id} — ${lvl.title}</div>
+      <div class="short-qa-review">
+        <strong>שאלה:</strong>${lvl.shortQ}
+        <strong style="margin-top:.6rem">תשובה:</strong>${lvl.shortA}
+      </div>
+      ${isLast
+        ? `<div style="text-align:center;font-size:1.3rem;font-weight:700;color:var(--maroon);margin-bottom:1rem">🎉 סיימת את כל ה-25 שלבים! חג פסח שמח!</div>
+           <button class="btn-primary" onclick="goHome()">חזור לדף הבית</button>`
+        : `<button class="btn-primary" onclick="showLevel(${state.currentLevel+1},'intro')">לשלב הבא ←</button>`
+      }
+    </div>`;
+}
+
+// ============================================================
+// GAME: MEMORY
+// ============================================================
+function renderMemory(lvl, wrapper){
+  const pairs = lvl.gameData.pairs;
+  let cards = [];
+  pairs.forEach((p,i)=>{
+    cards.push({id:i*2, pairId:i, text:p[0], flipped:false, matched:false});
+    cards.push({id:i*2+1, pairId:i, text:p[1], flipped:false, matched:false});
+  });
+  // shuffle
+  for(let i=cards.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [cards[i],cards[j]]=[cards[j],cards[i]];
+  }
+  state.gameState = {cards, flipped:[], matched:0, locked:false};
+
+  const grid = document.createElement('div');
+  grid.className = 'memory-grid';
+  grid.id = 'mem-grid';
+  wrapper.appendChild(grid);
+  renderMemoryGrid();
+  const hint = document.createElement('p');
+  hint.style.cssText='text-align:center;font-family:"Heebo",sans-serif;font-size:.85rem;color:#7a5a2a;margin-top:.5rem';
+  hint.textContent='הפוך זוגות תואמים';
+  wrapper.appendChild(hint);
+}
+
+function renderMemoryGrid(){
+  const grid = document.getElementById('mem-grid');
+  if(!grid) return;
+  const {cards} = state.gameState;
+  grid.innerHTML = cards.map((card,i)=>`
+    <div class="mem-card${card.flipped?' flipped':''}${card.matched?' matched':''}" onclick="flipCard(${i})">
+      <div class="mem-card-inner">
+        <div class="mem-card-front">✡</div>
+        <div class="mem-card-back">${card.text}</div>
+      </div>
+    </div>`).join('');
+}
+
+function flipCard(i){
+  const gs = state.gameState;
+  if(gs.locked) return;
+  const card = gs.cards[i];
+  if(card.flipped || card.matched) return;
+  if(gs.flipped.length >= 2) return;
+  card.flipped = true;
+  gs.flipped.push(i);
+  renderMemoryGrid();
+  if(gs.flipped.length===2){
+    gs.locked = true;
+    const [a,b] = gs.flipped;
+    if(gs.cards[a].pairId === gs.cards[b].pairId){
+      gs.cards[a].matched = gs.cards[b].matched = true;
+      gs.matched++;
+      gs.flipped = [];
+      gs.locked = false;
+      renderMemoryGrid();
+      if(gs.matched === LEVELS[state.currentLevel].gameData.pairs.length){
+        setTimeout(()=>nextStep(), 600);
+      }
+    } else {
+      setTimeout(()=>{
+        gs.cards[a].flipped = gs.cards[b].flipped = false;
+        gs.flipped = [];
+        gs.locked = false;
+        renderMemoryGrid();
+      }, 1000);
+    }
+  }
+}
+
+// ============================================================
+// GAME: FILL BLANK
+// ============================================================
+function renderFillBlank(lvl, wrapper){
+  const {segments, options} = lvl.gameData;
+  const blanks = segments.filter(s=>typeof s==='object');
+  state.gameState = {answers: new Array(blanks.length).fill(null), blanks, options:[...options]};
+
+  const sentDiv = document.createElement('div');
+  sentDiv.className = 'fill-sentence';
+  sentDiv.id = 'fill-sent';
+  wrapper.appendChild(sentDiv);
+
+  const chipsDiv = document.createElement('div');
+  chipsDiv.className = 'word-chips';
+  chipsDiv.id = 'fill-chips';
+  wrapper.appendChild(chipsDiv);
+
+  const hint = document.createElement('p');
+  hint.style.cssText='text-align:center;font-family:"Heebo",sans-serif;font-size:.85rem;color:#7a5a2a;margin-top:.5rem';
+  hint.textContent='לחץ על מילה למלא את החלל';
+  wrapper.appendChild(hint);
+
+  renderFillBlank2(lvl);
+}
+
+function renderFillBlank2(lvl){
+  const {segments, options} = lvl.gameData;
+  const {answers} = state.gameState;
+  const sentDiv = document.getElementById('fill-sent');
+  const chipsDiv = document.getElementById('fill-chips');
+  if(!sentDiv||!chipsDiv) return;
+
+  let blankIdx = 0;
+  sentDiv.innerHTML = segments.map(seg=>{
+    if(typeof seg==='string') return `<span>${seg}</span>`;
+    const val = answers[blankIdx];
+    const cls = val ? 'blank-slot filled' : 'blank-slot';
+    const content = val || '______';
+    const idx = blankIdx++;
+    return `<span class="${cls}" onclick="clearBlank(${idx})">${content}</span>`;
+  }).join('');
+
+  const usedWords = answers.filter(Boolean);
+  chipsDiv.innerHTML = options.map(opt=>{
+    const used = usedWords.includes(opt);
+    return `<button class="word-chip${used?' used':''}" ${used?'disabled':''} onclick="placeWord('${opt}')">${opt}</button>`;
+  }).join('');
+}
+
+function placeWord(word){
+  const {answers} = state.gameState;
+  const nextBlank = answers.indexOf(null);
+  if(nextBlank===-1) return;
+  answers[nextBlank] = word;
+  const lvl = LEVELS[state.currentLevel];
+  renderFillBlank2(lvl);
+  // check if all filled
+  if(!answers.includes(null)){
+    checkFillBlank(lvl);
+  }
+}
+
+function clearBlank(idx){
+  state.gameState.answers[idx] = null;
+  renderFillBlank2(LEVELS[state.currentLevel]);
+}
+
+function checkFillBlank(lvl){
+  const {answers, blanks} = state.gameState;
+  const correct = answers.every((a,i)=>a===blanks[i].blank);
+  const slots = document.querySelectorAll('.blank-slot');
+  if(correct){
+    slots.forEach(s=>{s.classList.add('correct');s.classList.remove('filled')});
+    setTimeout(()=>nextStep(), 800);
+  } else {
+    slots.forEach((s,i)=>{
+      if(answers[i]!==blanks[i].blank){s.classList.add('wrong');setTimeout(()=>{s.classList.remove('wrong');s.classList.add('filled')},600)}
+    });
+    setTimeout(()=>{
+      state.gameState.answers = new Array(blanks.length).fill(null);
+      renderFillBlank2(lvl);
+    }, 1000);
+  }
+}
+
+// ============================================================
+// GAME: TRUE/FALSE
+// ============================================================
+function renderTrueFalse(lvl, wrapper){
+  const stmts = [...lvl.gameData.statements];
+  for(let i=stmts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[stmts[i],stmts[j]]=[stmts[j],stmts[i]];}
+  state.gameState = {statements:stmts, current:0, results:[]};
+
+  const progressDiv = document.createElement('div');
+  progressDiv.className = 'tf-progress';
+  progressDiv.id = 'tf-progress';
+  wrapper.appendChild(progressDiv);
+
+  const stmtCard = document.createElement('div');
+  stmtCard.className = 'statement-card';
+  stmtCard.id = 'tf-stmt';
+  wrapper.appendChild(stmtCard);
+
+  const feedback = document.createElement('div');
+  feedback.className = 'tf-feedback';
+  feedback.id = 'tf-feedback';
+  wrapper.appendChild(feedback);
+
+  const btns = document.createElement('div');
+  btns.className = 'tf-buttons';
+  btns.innerHTML = `<button class="btn-true" onclick="answerTF(true)">✓ אמת</button>
+                    <button class="btn-false" onclick="answerTF(false)">✗ שקר</button>`;
+  wrapper.appendChild(btns);
+
+  renderTFCurrent();
+}
+
+function renderTFCurrent(){
+  const gs = state.gameState;
+  const prog = document.getElementById('tf-progress');
+  const stmt = document.getElementById('tf-stmt');
+  const fb = document.getElementById('tf-feedback');
+  if(!prog||!stmt) return;
+  prog.innerHTML = gs.statements.map((_,i)=>`<div class="tf-dot${gs.results[i]===true?' correct':gs.results[i]===false?' wrong':''}"></div>`).join('');
+  if(gs.current < gs.statements.length){
+    stmt.innerHTML = `<div class="statement-text">${gs.statements[gs.current].text}</div>`;
+    fb.textContent='';fb.className='tf-feedback';
+  }
+}
+
+function answerTF(userAnswer){
+  const gs = state.gameState;
+  if(gs.current >= gs.statements.length) return;
+  const correct = gs.statements[gs.current].correct === userAnswer;
+  const fb = document.getElementById('tf-feedback');
+  if(correct){
+    gs.results[gs.current] = true;
+    fb.textContent='✓ נכון!';fb.className='tf-feedback correct';
+  } else {
+    gs.results[gs.current] = false;
+    fb.textContent=`✗ לא נכון. התשובה הנכונה: ${gs.statements[gs.current].correct?'אמת':'שקר'}`;
+    fb.className='tf-feedback wrong';
+  }
+  gs.current++;
+  renderTFCurrent();
+  if(gs.current === gs.statements.length){
+    const allCorrect = gs.results.every(Boolean);
+    if(allCorrect){
+      setTimeout(()=>nextStep(), 800);
+    } else {
+      // restart with feedback
+      setTimeout(()=>{
+        gs.current=0;gs.results=[];
+        renderTFCurrent();
+      }, 2000);
+    }
+  }
+}
+
+// ============================================================
+// GAME: WORD ORDER
+// ============================================================
+function renderWordOrder(lvl, wrapper){
+  const words = lvl.gameData.answer.split(' ');
+  const shuffled = [...words];
+  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+  state.gameState = {words, shuffled, selected:[]};
+
+  const areaDiv = document.createElement('div');
+  areaDiv.className = 'word-order-area';
+  areaDiv.innerHTML = `
+    <p style="font-family:'Heebo',sans-serif;font-size:.85rem;color:#7a5a2a;margin-bottom:.5rem;text-align:center">סדר את המילים לתשובה הנכונה</p>
+    <div class="order-slots" id="order-slots"><span style="color:#aaa;font-family:'Heebo',sans-serif;font-size:.85rem">לחץ על מילים להוסיפן</span></div>
+    <div class="order-available" id="order-avail"></div>
+    <div class="order-feedback" id="order-fb"></div>
+    <button class="order-check-btn" onclick="checkWordOrder()">בדוק סדר ←</button>`;
+  wrapper.appendChild(areaDiv);
+  renderWordOrderState();
+}
+
+function renderWordOrderState(){
+  const gs = state.gameState;
+  const slots = document.getElementById('order-slots');
+  const avail = document.getElementById('order-avail');
+  if(!slots||!avail) return;
+  if(gs.selected.length===0){
+    slots.innerHTML=`<span style="color:#aaa;font-family:'Heebo',sans-serif;font-size:.85rem">לחץ על מילים להוסיפן</span>`;
+  } else {
+    slots.innerHTML = gs.selected.map((_,i)=>`<span class="order-slot-word" data-si="${i}">${gs.selected[i]}</span>`).join('');
+    slots.querySelectorAll('.order-slot-word').forEach(el=>{
+      el.addEventListener('click',()=>removeWord(parseInt(el.dataset.si)));
+    });
+  }
+  const usedCount = {};
+  gs.selected.forEach(w=>usedCount[w]=(usedCount[w]||0)+1);
+  avail.innerHTML = gs.shuffled.map((w,i)=>{
+    const used = (usedCount[w]||0) > 0;
+    if(used){usedCount[w]--; return `<button class="order-chip used" disabled data-wi="${i}">${w}</button>`;}
+    return `<button class="order-chip" data-wi="${i}">${w}</button>`;
+  }).join('');
+  avail.querySelectorAll('.order-chip:not(.used)').forEach(btn=>{
+    btn.addEventListener('click',()=>addWord(gs.shuffled[parseInt(btn.dataset.wi)], parseInt(btn.dataset.wi)));
+  });
+}
+
+function addWord(word){
+  state.gameState.selected.push(word);
+  renderWordOrderState();
+}
+
+function removeWord(idx){
+  state.gameState.selected.splice(idx,1);
+  document.getElementById('order-fb').textContent='';
+  document.getElementById('order-fb').className='order-feedback';
+  renderWordOrderState();
+}
+
+function checkWordOrder(){
+  const gs = state.gameState;
+  const fb = document.getElementById('order-fb');
+  if(gs.selected.length !== gs.words.length){
+    fb.textContent='⚠️ יש לסדר את כל המילים';
+    fb.className='order-feedback wrong';
+    return;
+  }
+  const correct = gs.selected.join(' ')===gs.words.join(' ');
+  if(correct){
+    fb.textContent='✓ מצוין! הסדר נכון!';
+    fb.className='order-feedback correct';
+    setTimeout(()=>nextStep(), 800);
+  } else {
+    fb.textContent='✗ לא בדיוק. נסה שוב!';
+    fb.className='order-feedback wrong';
+    setTimeout(()=>{
+      gs.selected=[];
+      fb.textContent='';fb.className='order-feedback';
+      renderWordOrderState();
+    }, 1500);
+  }
+}
+
+// ============================================================
+// HOME RENDER
+// ============================================================
+function renderHome(){
+  const dots = document.getElementById('prog-dots');
+  const stats = document.getElementById('home-stats');
+  dots.innerHTML = LEVELS.map((lvl,i)=>{
+    const done = state.progress.includes(lvl.id);
+    const isCur = i===state.currentLevel && !done;
+    return `<div class="prog-dot${done?' done':isCur?' current':''}" title="${lvl.section} — ${lvl.title}" onclick="showLevel(${i},'intro')">${lvl.id}</div>`;
+  }).join('');
+  const done = state.progress.length;
+  stats.textContent = `הושלמו ${done} מתוך ${LEVELS.length} שלבים`;
+  // update button text
+  const btn = document.querySelector('#home .btn-start');
+  if(done===0) btn.textContent='▶ התחל';
+  else if(done===LEVELS.length) btn.textContent='✓ חזור לסקירה';
+  else btn.textContent=`▶ המשך (שלב ${done+1})`;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadProgress();
+renderHome();
+</script>
+</body>
+</html>

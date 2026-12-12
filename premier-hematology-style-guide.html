@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premier Hematology — Style Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Design Tokens ── */
+    :root {
+      /* Primary Purple */
+      --purple-900: #2D1254;
+      --purple-800: #3D1A6E;
+      --purple-700: #5B2D8E;
+      --purple-600: #7340A8;
+      --purple-500: #8B52C0;
+      --purple-400: #A875D6;
+      --purple-300: #C4A0E6;
+      --purple-200: #DFC7F3;
+      --purple-100: #F2E8FB;
+      --purple-50:  #FAF5FE;
+
+      /* Accent — Medical Teal */
+      --teal-600: #0D7A7A;
+      --teal-500: #10A0A0;
+      --teal-400: #3DBFBF;
+      --teal-100: #D6F5F5;
+
+      /* Neutral */
+      --gray-900: #111827;
+      --gray-700: #374151;
+      --gray-500: #6B7280;
+      --gray-300: #D1D5DB;
+      --gray-100: #F3F4F6;
+      --white:    #FFFFFF;
+
+      /* Semantic */
+      --success: #10B981;
+      --warning: #F59E0B;
+      --error:   #EF4444;
+      --info:    #3B82F6;
+
+      /* Background tints */
+      --bg-page:    #FAF5FE;
+      --bg-section: #F2E8FB;
+      --bg-dark:    #2D1254;
+
+      /* Typography */
+      --font-primary: 'Poppins', system-ui, sans-serif;
+
+      /* Spacing */
+      --space-xs:  4px;
+      --space-sm:  8px;
+      --space-md:  16px;
+      --space-lg:  24px;
+      --space-xl:  40px;
+      --space-2xl: 64px;
+      --space-3xl: 96px;
+
+      /* Radius */
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      /* Shadow */
+      --shadow-sm: 0 1px 3px rgba(45,18,84,0.08), 0 1px 2px rgba(45,18,84,0.06);
+      --shadow-md: 0 4px 16px rgba(45,18,84,0.12), 0 2px 6px rgba(45,18,84,0.08);
+      --shadow-lg: 0 10px 40px rgba(45,18,84,0.16), 0 4px 12px rgba(45,18,84,0.1);
+      --shadow-purple: 0 8px 24px rgba(115,64,168,0.35);
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--gray-100);
+      color: var(--gray-900);
+      line-height: 1.6;
+    }
+
+    /* ── Page shell ── */
+    .sg-header {
+      background: var(--purple-900);
+      padding: 48px 80px;
+      border-bottom: 4px solid var(--purple-600);
+    }
+    .sg-header .eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--purple-300); margin-bottom: 8px;
+    }
+    .sg-header h1 {
+      font-size: 42px; font-weight: 800; color: var(--white);
+      line-height: 1.15; margin-bottom: 8px;
+    }
+    .sg-header .version {
+      font-size: 12px; color: var(--purple-400); font-weight: 500;
+    }
+
+    .sg-nav {
+      background: var(--purple-800);
+      padding: 0 80px;
+      display: flex; gap: 0; border-bottom: 1px solid var(--purple-700);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .sg-nav a {
+      display: block; padding: 14px 18px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--purple-300);
+      text-decoration: none; transition: color .2s;
+    }
+    .sg-nav a:hover { color: var(--white); }
+
+    .sg-body { max-width: 1200px; margin: 0 auto; padding: 64px 40px; }
+
+    /* ── Section wrapper ── */
+    .sg-section {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      margin-bottom: 48px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sg-section-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--purple-500);
+      margin-bottom: 6px;
+    }
+    .sg-section-heading {
+      font-size: 28px; font-weight: 700; color: var(--purple-900);
+      margin-bottom: 32px; padding-bottom: 16px;
+      border-bottom: 2px solid var(--purple-100);
+    }
+    .sg-row { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+    .sg-col { flex: 1; min-width: 160px; }
+    .sg-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--gray-500); margin-bottom: 8px;
+    }
+    .sg-note {
+      font-size: 13px; color: var(--gray-500); margin-top: 6px;
+      font-weight: 400;
+    }
+    .divider {
+      height: 1px; background: var(--purple-100); margin: 36px 0;
+    }
+
+    /* ═══════════════════════════════════════
+       01 — COLORS
+    ═══════════════════════════════════════ */
+
+    .swatch-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .swatch {
+      border-radius: var(--radius-md); overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .swatch-block { height: 64px; }
+    .swatch-info {
+      padding: 8px 10px; background: var(--white);
+      border-top: 1px solid var(--gray-100);
+    }
+    .swatch-name { font-size: 11px; font-weight: 600; color: var(--gray-700); }
+    .swatch-hex  { font-size: 10px; color: var(--gray-500); font-family: monospace; }
+
+    .swatch-row { display: flex; gap: 6px; margin-bottom: 12px; }
+    .swatch-chip {
+      height: 48px; flex: 1; border-radius: var(--radius-sm);
+      display: flex; align-items: flex-end; padding: 4px 6px;
+    }
+    .swatch-chip span {
+      font-size: 9px; font-weight: 600; opacity: 0.7; font-family: monospace;
+    }
+    .light-text span { color: var(--gray-700); }
+    .dark-text  span { color: rgba(255,255,255,0.8); }
+
+    /* ═══════════════════════════════════════
+       02 — TYPOGRAPHY
+    ═══════════════════════════════════════ */
+
+    .type-display {
+      font-size: 56px; font-weight: 800; color: var(--purple-900);
+      line-height: 1.05; letter-spacing: -1.5px;
+    }
+    .type-h1 { font-size: 40px; font-weight: 700; color: var(--purple-900); line-height: 1.15; letter-spacing: -0.8px; }
+    .type-h2 { font-size: 32px; font-weight: 700; color: var(--purple-900); line-height: 1.2; }
+    .type-h3 { font-size: 24px; font-weight: 600; color: var(--purple-800); line-height: 1.3; }
+    .type-h4 { font-size: 20px; font-weight: 600; color: var(--purple-700); line-height: 1.35; }
+    .type-h5 { font-size: 16px; font-weight: 600; color: var(--purple-700); line-height: 1.4; }
+    .type-body-lg { font-size: 18px; font-weight: 400; color: var(--gray-700); line-height: 1.7; }
+    .type-body    { font-size: 15px; font-weight: 400; color: var(--gray-700); line-height: 1.7; }
+    .type-body-sm { font-size: 13px; font-weight: 400; color: var(--gray-500); line-height: 1.65; }
+    .type-label   { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--purple-500); }
+    .type-caption { font-size: 12px; font-weight: 500; color: var(--gray-500); }
+    .type-mono    { font-size: 13px; font-family: 'Courier New', monospace; color: var(--purple-600); background: var(--purple-50); padding: 2px 6px; border-radius: 4px; }
+
+    .type-row { display: flex; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--gray-100); }
+    .type-meta { width: 160px; flex-shrink: 0; }
+    .type-meta .name  { font-size: 11px; font-weight: 700; color: var(--purple-500); text-transform: uppercase; letter-spacing: 1px; }
+    .type-meta .specs { font-size: 10px; color: var(--gray-500); font-family: monospace; margin-top: 2px; }
+    .type-sample { flex: 1; }
+
+    /* ═══════════════════════════════════════
+       03 — BUTTONS
+    ═══════════════════════════════════════ */
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--font-primary); font-weight: 600; cursor: pointer;
+      border: 2px solid transparent; border-radius: var(--radius-full);
+      text-decoration: none; transition: all .2s; white-space: nowrap;
+    }
+    .btn-lg  { font-size: 15px; padding: 14px 32px; }
+    .btn-md  { font-size: 14px; padding: 11px 24px; }
+    .btn-sm  { font-size: 12px; padding: 8px 18px; }
+    .btn-xs  { font-size: 11px; padding: 5px 14px; }
+
+    .btn-primary {
+      background: var(--purple-700); color: var(--white);
+      border-color: var(--purple-700); box-shadow: var(--shadow-purple);
+    }
+    .btn-primary:hover { background: var(--purple-800); border-color: var(--purple-800); }
+
+    .btn-secondary {
+      background: var(--teal-500); color: var(--white);
+      border-color: var(--teal-500);
+    }
+    .btn-secondary:hover { background: var(--teal-600); border-color: var(--teal-600); }
+
+    .btn-outline {
+      background: transparent; color: var(--purple-700);
+      border-color: var(--purple-700);
+    }
+    .btn-outline:hover { background: var(--purple-50); }
+
+    .btn-ghost {
+      background: transparent; color: var(--purple-600);
+      border-color: transparent;
+    }
+    .btn-ghost:hover { background: var(--purple-50); }
+
+    .btn-white {
+      background: var(--white); color: var(--purple-700);
+      border-color: var(--white); box-shadow: var(--shadow-md);
+    }
+
+    .btn-dark {
+      background: var(--purple-900); color: var(--white);
+      border-color: var(--purple-900);
+    }
+
+    .btn-icon {
+      width: 44px; height: 44px; padding: 0; border-radius: var(--radius-full);
+      background: var(--purple-100); color: var(--purple-700);
+      border-color: transparent; font-size: 18px;
+    }
+
+    .btn-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+
+    /* ═══════════════════════════════════════
+       04 — FORM ELEMENTS
+    ═══════════════════════════════════════ */
+
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block; font-size: 13px; font-weight: 600;
+      color: var(--purple-800); margin-bottom: 6px;
+    }
+    .form-label .req { color: var(--error); margin-left: 2px; }
+    .form-input {
+      width: 100%; padding: 12px 16px;
+      font-family: var(--font-primary); font-size: 14px; color: var(--gray-900);
+      background: var(--white); border: 1.5px solid var(--gray-300);
+      border-radius: var(--radius-md); outline: none; transition: border-color .2s;
+    }
+    .form-input:focus { border-color: var(--purple-500); box-shadow: 0 0 0 3px var(--purple-100); }
+    .form-input.error { border-color: var(--error); }
+    .form-input::placeholder { color: var(--gray-300); }
+    .form-hint { font-size: 12px; color: var(--gray-500); margin-top: 4px; }
+    .form-error { font-size: 12px; color: var(--error); margin-top: 4px; font-weight: 500; }
+
+    .form-select {
+      width: 100%; padding: 12px 40px 12px 16px;
+      font-family: var(--font-primary); font-size: 14px; color: var(--gray-900);
+      background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237340A8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+      border: 1.5px solid var(--gray-300); border-radius: var(--radius-md);
+      outline: none; appearance: none; cursor: pointer;
+    }
+
+    .form-check { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+    .form-check input { width: 18px; height: 18px; accent-color: var(--purple-700); cursor: pointer; }
+    .form-check label { font-size: 14px; color: var(--gray-700); cursor: pointer; }
+
+    /* ═══════════════════════════════════════
+       05 — CARDS
+    ═══════════════════════════════════════ */
+
+    .card-base {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md); overflow: hidden;
+    }
+
+    /* Service card */
+    .service-card {
+      padding: 32px; border-top: 4px solid var(--purple-600);
+    }
+    .service-card .card-icon {
+      width: 52px; height: 52px; border-radius: var(--radius-md);
+      background: var(--purple-100); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 16px;
+      font-size: 24px;
+    }
+    .service-card h3 { font-size: 17px; font-weight: 700; color: var(--purple-900); margin-bottom: 8px; }
+    .service-card p  { font-size: 14px; color: var(--gray-500); line-height: 1.65; margin-bottom: 16px; }
+    .card-link { font-size: 13px; font-weight: 700; color: var(--purple-600); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Stat card */
+    .stat-card {
+      padding: 28px 24px; text-align: center;
+      background: var(--purple-900);
+    }
+    .stat-card .stat-num { font-size: 40px; font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 6px; }
+    .stat-card .stat-label { font-size: 13px; font-weight: 500; color: var(--purple-300); }
+
+    /* Team card */
+    .team-card { overflow: hidden; }
+    .team-card .team-photo {
+      height: 160px; background: linear-gradient(135deg, var(--purple-200), var(--purple-400));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+    }
+    .team-card .team-info { padding: 20px; }
+    .team-card h4 { font-size: 16px; font-weight: 700; color: var(--purple-900); margin-bottom: 2px; }
+    .team-card .team-role { font-size: 12px; font-weight: 600; color: var(--purple-500); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .team-card p { font-size: 13px; color: var(--gray-500); line-height: 1.6; }
+
+    /* Alert / Badge card */
+    .alert {
+      padding: 14px 18px; border-radius: var(--radius-md);
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px; font-weight: 500;
+    }
+    .alert-info    { background: #EFF6FF; color: #1E40AF; border-left: 3px solid #3B82F6; }
+    .alert-success { background: #ECFDF5; color: #065F46; border-left: 3px solid #10B981; }
+    .alert-warning { background: #FFFBEB; color: #92400E; border-left: 3px solid #F59E0B; }
+    .alert-purple  { background: var(--purple-100); color: var(--purple-800); border-left: 3px solid var(--purple-500); }
+
+    /* ═══════════════════════════════════════
+       06 — BADGES / TAGS
+    ═══════════════════════════════════════ */
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: var(--radius-full);
+      font-size: 12px; font-weight: 600; line-height: 1;
+    }
+    .badge-purple  { background: var(--purple-100); color: var(--purple-700); }
+    .badge-teal    { background: var(--teal-100);   color: var(--teal-600);   }
+    .badge-success { background: #DCFCE7;            color: #166534;           }
+    .badge-warning { background: #FEF3C7;            color: #92400E;           }
+    .badge-error   { background: #FEE2E2;            color: #991B1B;           }
+    .badge-dark    { background: var(--purple-900);  color: var(--white);      }
+
+    .badge-dot::before {
+      content: ''; display: inline-block;
+      width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+    }
+
+    /* ═══════════════════════════════════════
+       07 — NAV PREVIEW
+    ═══════════════════════════════════════ */
+
+    .nav-preview {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      box-shadow: var(--shadow-md);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo .logo-mark {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--purple-700), var(--purple-500));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 800; font-size: 14px;
+    }
+    .nav-logo .logo-text { font-size: 15px; font-weight: 700; color: var(--purple-900); }
+    .nav-logo .logo-text span { font-weight: 400; color: var(--gray-500); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--gray-700); text-decoration: none; }
+    .nav-links a.active { color: var(--purple-700); font-weight: 600; }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+    /* ═══════════════════════════════════════
+       08 — HERO PREVIEW
+    ═══════════════════════════════════════ */
+
+    .hero-preview {
+      background: linear-gradient(135deg, var(--purple-900) 0%, var(--purple-700) 60%, var(--purple-500) 100%);
+      border-radius: var(--radius-lg); padding: 64px 56px;
+      display: flex; gap: 48px; align-items: center; position: relative; overflow: hidden;
+    }
+    .hero-preview::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero-preview::after {
+      content: '';
+      position: absolute; bottom: -40px; left: 40%;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero-left { flex: 1; position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-block; background: rgba(255,255,255,0.12);
+      color: var(--purple-200); font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: var(--radius-full); margin-bottom: 20px;
+    }
+    .hero-h1 { font-size: 40px; font-weight: 800; color: var(--white); line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px; }
+    .hero-h1 span { color: var(--purple-300); }
+    .hero-p  { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 32px; max-width: 440px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-right { flex-shrink: 0; position: relative; z-index: 2; }
+    .hero-card {
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-lg); padding: 20px 24px; min-width: 220px;
+    }
+    .hero-card .hc-label { font-size: 11px; color: var(--purple-300); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .hero-card .hc-val { font-size: 28px; font-weight: 800; color: var(--white); margin-bottom: 4px; }
+    .hero-card .hc-sub { font-size: 13px; color: rgba(255,255,255,0.6); }
+    .hero-stat-row { display: flex; gap: 16px; margin-top: 12px; }
+    .hero-stat { flex: 1; background: rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 10px 12px; }
+    .hero-stat .n { font-size: 18px; font-weight: 700; color: var(--white); }
+    .hero-stat .l { font-size: 10px; color: var(--purple-300); font-weight: 500; margin-top: 2px; }
+
+    /* ═══════════════════════════════════════
+       09 — SPACING
+    ═══════════════════════════════════════ */
+
+    .space-demo { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .space-block { background: var(--purple-200); border-radius: 4px; }
+    .space-item { text-align: center; }
+    .space-item .sz { font-size: 10px; color: var(--gray-500); margin-top: 6px; font-family: monospace; }
+    .space-item .nm { font-size: 10px; color: var(--purple-700); font-weight: 600; }
+
+    /* ═══════════════════════════════════════
+       10 — GRAPHIC MOTIFS
+    ═══════════════════════════════════════ */
+
+    .motif-gradient-1 {
+      height: 80px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--purple-900), var(--purple-600));
+    }
+    .motif-gradient-2 {
+      height: 80px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--purple-600), var(--teal-500));
+    }
+    .motif-gradient-3 {
+      height: 80px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--purple-100), var(--teal-100));
+    }
+    .motif-orb {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--purple-300), var(--purple-700));
+      box-shadow: 0 8px 32px rgba(115,64,168,0.4);
+    }
+    .motif-ring {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 3px solid var(--purple-300);
+      box-shadow: 0 0 0 6px var(--purple-100);
+    }
+    .motif-dot-grid {
+      width: 80px; height: 80px; border-radius: var(--radius-md);
+      background-image: radial-gradient(circle, var(--purple-300) 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
+      background-color: var(--purple-50);
+    }
+
+    /* ═══════════════════════════════════════
+       MISC
+    ═══════════════════════════════════════ */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+
+    .section-sub {
+      font-size: 14px; color: var(--gray-500);
+      margin-bottom: 28px; margin-top: -20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="sg-header">
+  <p class="eyebrow">Brand Identity System · v1.0</p>
+  <h1>Premier Hematology<br>Style Guide</h1>
+  <p class="version">Poppins Typeface · Purple Medical Theme · 2026</p>
+</div>
+<nav class="sg-nav">
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#buttons">Buttons</a>
+  <a href="#forms">Forms</a>
+  <a href="#cards">Cards</a>
+  <a href="#badges">Badges</a>
+  <a href="#nav">Navigation</a>
+  <a href="#hero">Hero</a>
+  <a href="#spacing">Spacing</a>
+  <a href="#motifs">Motifs</a>
+</nav>
+
+<div class="sg-body">
+
+<!-- ═══════════════════════════════════
+     01 — COLORS
+═══════════════════════════════════ -->
+<div class="sg-section" id="colors">
+  <p class="sg-section-title">01</p>
+  <h2 class="sg-section-heading">Color Palette</h2>
+
+  <p class="sg-label">Primary — Purple Scale</p>
+  <div class="swatch-row" style="margin-bottom:20px;">
+    <div class="swatch-chip dark-text" style="background:#2D1254;"><span>900</span></div>
+    <div class="swatch-chip dark-text" style="background:#3D1A6E;"><span>800</span></div>
+    <div class="swatch-chip dark-text" style="background:#5B2D8E;"><span>700</span></div>
+    <div class="swatch-chip dark-text" style="background:#7340A8;"><span>600</span></div>
+    <div class="swatch-chip dark-text" style="background:#8B52C0;"><span>500</span></div>
+    <div class="swatch-chip dark-text" style="background:#A875D6;"><span>400</span></div>
+    <div class="swatch-chip light-text" style="background:#C4A0E6;"><span>300</span></div>
+    <div class="swatch-chip light-text" style="background:#DFC7F3;"><span>200</span></div>
+    <div class="swatch-chip light-text" style="background:#F2E8FB;"><span>100</span></div>
+    <div class="swatch-chip light-text" style="background:#FAF5FE; border:1px solid #E9D8F8;"><span>50</span></div>
+  </div>
+
+  <div class="sg-row">
+    <div>
+      <p class="sg-label" style="margin-bottom:12px;">Accent — Medical Teal</p>
+      <div class="swatch-row" style="width:300px;">
+        <div class="swatch-chip dark-text" style="background:#0D7A7A;"><span>600</span></div>
+        <div class="swatch-chip dark-text" style="background:#10A0A0;"><span>500</span></div>
+        <div class="swatch-chip dark-text" style="background:#3DBFBF;"><span>400</span></div>
+        <div class="swatch-chip light-text" style="background:#D6F5F5; border:1px solid #B0E8E8;"><span>100</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="sg-label" style="margin-bottom:12px;">Semantic Colors</p>
+      <div class="swatch-row" style="width:280px;">
+        <div class="swatch-chip dark-text" style="background:#10B981;"><span>Success</span></div>
+        <div class="swatch-chip dark-text" style="background:#F59E0B;"><span>Warning</span></div>
+        <div class="swatch-chip dark-text" style="background:#EF4444;"><span>Error</span></div>
+        <div class="swatch-chip dark-text" style="background:#3B82F6;"><span>Info</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="sg-label">Core Brand Swatches</p>
+  <div class="swatch-grid" style="grid-template-columns: repeat(6, 1fr); margin-top:12px;">
+    <div class="swatch">
+      <div class="swatch-block" style="background:#2D1254;"></div>
+      <div class="swatch-info"><div class="swatch-name">Deep Purple</div><div class="swatch-hex">#2D1254</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#7340A8;"></div>
+      <div class="swatch-info"><div class="swatch-name">Brand Purple</div><div class="swatch-hex">#7340A8</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#DFC7F3;"></div>
+      <div class="swatch-info"><div class="swatch-name">Soft Lavender</div><div class="swatch-hex">#DFC7F3</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#10A0A0;"></div>
+      <div class="swatch-info"><div class="swatch-name">Med Teal</div><div class="swatch-hex">#10A0A0</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#FAF5FE; border:1px solid #E9D8F8;"></div>
+      <div class="swatch-info"><div class="swatch-name">Page Background</div><div class="swatch-hex">#FAF5FE</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#111827;"></div>
+      <div class="swatch-info"><div class="swatch-name">Dark Text</div><div class="swatch-hex">#111827</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     02 — TYPOGRAPHY
+═══════════════════════════════════ -->
+<div class="sg-section" id="typography">
+  <p class="sg-section-title">02</p>
+  <h2 class="sg-section-heading">Typography — Poppins</h2>
+  <p class="section-sub">Single typeface system. All weights from one family for visual cohesion.</p>
+
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Display</div><div class="specs">56px / 800 / −1.5px</div></div>
+    <div class="type-sample"><div class="type-display">Hematology Care</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Heading 1</div><div class="specs">40px / 700 / −0.8px</div></div>
+    <div class="type-sample"><div class="type-h1">Expert Blood Disorder Treatment</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Heading 2</div><div class="specs">32px / 700</div></div>
+    <div class="type-sample"><div class="type-h2">Our Specialty Services</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Heading 3</div><div class="specs">24px / 600</div></div>
+    <div class="type-sample"><div class="type-h3">Comprehensive Diagnostics</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Heading 4</div><div class="specs">20px / 600</div></div>
+    <div class="type-sample"><div class="type-h4">Sickle Cell Disease Management</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Heading 5</div><div class="specs">16px / 600</div></div>
+    <div class="type-sample"><div class="type-h5">Board-Certified Specialists</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Body Large</div><div class="specs">18px / 400 / 1.7</div></div>
+    <div class="type-sample"><div class="type-body-lg">Premier Hematology provides compassionate, expert care for patients with blood disorders and conditions.</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Body</div><div class="specs">15px / 400 / 1.7</div></div>
+    <div class="type-sample"><div class="type-body">Our team of board-certified hematologists delivers personalized treatment plans using the latest evidence-based medicine and cutting-edge diagnostics.</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Body Small</div><div class="specs">13px / 400 / 1.65</div></div>
+    <div class="type-sample"><div class="type-body-sm">Schedule a consultation today. We accept most major insurance plans. Same-week appointments available for urgent referrals.</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Label</div><div class="specs">11px / 700 / +2px</div></div>
+    <div class="type-sample"><div class="type-label">Specialty Services · Hematology</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Caption</div><div class="specs">12px / 500</div></div>
+    <div class="type-sample"><div class="type-caption">Last updated January 2026 · Source: Premier Hematology Clinical Team</div></div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta"><div class="name">Mono / Code</div><div class="specs">13px / mono</div></div>
+    <div class="type-sample"><span class="type-mono">CBC · WBC 4.5–11.0 K/µL</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     03 — BUTTONS
+═══════════════════════════════════ -->
+<div class="sg-section" id="buttons">
+  <p class="sg-section-title">03</p>
+  <h2 class="sg-section-heading">Buttons</h2>
+
+  <p class="sg-label">Variants</p>
+  <div class="btn-row" style="margin-bottom:24px;">
+    <a href="#" class="btn btn-primary btn-md">Book Appointment</a>
+    <a href="#" class="btn btn-secondary btn-md">Learn More</a>
+    <a href="#" class="btn btn-outline btn-md">View Services</a>
+    <a href="#" class="btn btn-ghost btn-md">Contact Us</a>
+    <a href="#" class="btn btn-dark btn-md">Patient Portal</a>
+  </div>
+
+  <div style="background:var(--purple-900);padding:24px;border-radius:var(--radius-md);margin-bottom:24px;">
+    <div class="btn-row">
+      <a href="#" class="btn btn-white btn-md">Schedule Visit</a>
+      <a href="#" class="btn btn-outline btn-md" style="color:white;border-color:rgba(255,255,255,0.4);">Learn More</a>
+      <a href="#" class="btn btn-ghost btn-md" style="color:rgba(255,255,255,0.7);">Cancel</a>
+    </div>
+  </div>
+
+  <p class="sg-label">Sizes</p>
+  <div class="btn-row">
+    <a href="#" class="btn btn-primary btn-lg">Large Button</a>
+    <a href="#" class="btn btn-primary btn-md">Medium Button</a>
+    <a href="#" class="btn btn-primary btn-sm">Small Button</a>
+    <a href="#" class="btn btn-primary btn-xs">X-Small</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="sg-label">With Icons</p>
+  <div class="btn-row">
+    <a href="#" class="btn btn-primary btn-md">📅 Book Appointment</a>
+    <a href="#" class="btn btn-outline btn-md">📋 View Records</a>
+    <a href="#" class="btn btn-secondary btn-md">📞 Call Now</a>
+    <a href="#" class="btn btn-icon">→</a>
+    <a href="#" class="btn btn-icon">↗</a>
+    <a href="#" class="btn btn-icon" style="background:var(--purple-700);color:white;">+</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     04 — FORMS
+═══════════════════════════════════ -->
+<div class="sg-section" id="forms">
+  <p class="sg-section-title">04</p>
+  <h2 class="sg-section-heading">Form Elements</h2>
+
+  <div class="grid-2">
+    <div>
+      <div class="form-group">
+        <label class="form-label">Full Name <span class="req">*</span></label>
+        <input class="form-input" type="text" placeholder="Dr. Sarah Johnson">
+        <p class="form-hint">As it appears on your insurance card</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address <span class="req">*</span></label>
+        <input class="form-input" type="email" value="patient@email.com" style="border-color:var(--purple-500);box-shadow:0 0 0 3px var(--purple-100);">
+        <p class="form-hint">Focused state shown above</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date of Birth</label>
+        <input class="form-input error" type="text" value="13/45/1990">
+        <p class="form-error">⚠ Please enter a valid date (MM/DD/YYYY)</p>
+      </div>
+    </div>
+    <div>
+      <div class="form-group">
+        <label class="form-label">Department</label>
+        <select class="form-select">
+          <option>Select a specialty</option>
+          <option selected>Hematology</option>
+          <option>Oncology</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" rows="4" placeholder="Describe your symptoms or reason for visit..."></textarea>
+      </div>
+      <div>
+        <label class="form-check">
+          <input type="checkbox" checked>
+          <label>I consent to treatment and data sharing</label>
+        </label>
+        <label class="form-check">
+          <input type="checkbox">
+          <label>Receive appointment reminders via SMS</label>
+        </label>
+        <label class="form-check">
+          <input type="radio" name="r1" checked>
+          <label>New patient</label>
+        </label>
+        <label class="form-check">
+          <input type="radio" name="r1">
+          <label>Returning patient</label>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     05 — CARDS
+═══════════════════════════════════ -->
+<div class="sg-section" id="cards">
+  <p class="sg-section-title">05</p>
+  <h2 class="sg-section-heading">Cards & Components</h2>
+
+  <p class="sg-label">Service Cards</p>
+  <div class="grid-3" style="margin-bottom:32px;">
+    <div class="card-base service-card">
+      <div class="card-icon">🩸</div>
+      <h3>Anemia Treatment</h3>
+      <p>Comprehensive evaluation and management of all types of anemia including iron-deficiency and aplastic.</p>
+      <a href="#" class="card-link">Learn more →</a>
+    </div>
+    <div class="card-base service-card" style="border-top-color:var(--teal-500);">
+      <div class="card-icon" style="background:var(--teal-100);">🔬</div>
+      <h3>Bone Marrow Biopsy</h3>
+      <p>In-office bone marrow aspiration and biopsy with same-week pathology results and expert interpretation.</p>
+      <a href="#" class="card-link" style="color:var(--teal-600);">Learn more →</a>
+    </div>
+    <div class="card-base service-card">
+      <div class="card-icon">💊</div>
+      <h3>Infusion Therapy</h3>
+      <p>On-site infusion suite for iron infusions, IVIG, and other hematologic therapies in a comfortable setting.</p>
+      <a href="#" class="card-link">Learn more →</a>
+    </div>
+  </div>
+
+  <p class="sg-label">Stat Cards</p>
+  <div class="grid-4" style="margin-bottom:32px;">
+    <div class="card-base stat-card">
+      <div class="stat-num">5,200+</div>
+      <div class="stat-label">Patients Treated</div>
+    </div>
+    <div class="card-base stat-card" style="background:var(--purple-700);">
+      <div class="stat-num">18+</div>
+      <div class="stat-label">Years of Practice</div>
+    </div>
+    <div class="card-base stat-card" style="background:var(--teal-600);">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Patient Satisfaction</div>
+    </div>
+    <div class="card-base stat-card" style="background:var(--purple-500);">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Board-Certified MDs</div>
+    </div>
+  </div>
+
+  <p class="sg-label">Team Cards</p>
+  <div class="grid-4" style="margin-bottom:32px;">
+    <div class="card-base team-card">
+      <div class="team-photo">👨‍⚕️</div>
+      <div class="team-info">
+        <h4>Dr. Michael Chen</h4>
+        <div class="team-role">Lead Hematologist</div>
+        <p>Fellowship-trained, Harvard Medical. 20+ years specializing in clotting disorders.</p>
+      </div>
+    </div>
+    <div class="card-base team-card">
+      <div class="team-photo" style="background:linear-gradient(135deg,var(--teal-100),var(--teal-400));">👩‍⚕️</div>
+      <div class="team-info">
+        <h4>Dr. Priya Sharma</h4>
+        <div class="team-role">Oncology Hematology</div>
+        <p>Expert in lymphoma and leukemia management with precision medicine approaches.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="sg-label">Alert Cards</p>
+  <div class="col" style="display:flex;flex-direction:column;gap:10px;">
+    <div class="alert alert-purple">🔔 Your appointment is confirmed for Tuesday, March 18 at 2:30 PM.</div>
+    <div class="alert alert-success">✅ Lab results are ready. Please log in to the patient portal to review.</div>
+    <div class="alert alert-warning">⚠️ Please complete your pre-visit questionnaire at least 24 hours before your appointment.</div>
+    <div class="alert alert-info">ℹ️ We now accept United Healthcare and Cigna insurance plans.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     06 — BADGES
+═══════════════════════════════════ -->
+<div class="sg-section" id="badges">
+  <p class="sg-section-title">06</p>
+  <h2 class="sg-section-heading">Badges & Tags</h2>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <span class="badge badge-purple badge-dot">Hematology</span>
+    <span class="badge badge-teal badge-dot">Oncology</span>
+    <span class="badge badge-success badge-dot">Accepting Patients</span>
+    <span class="badge badge-warning badge-dot">Limited Availability</span>
+    <span class="badge badge-error badge-dot">Urgent Referral</span>
+    <span class="badge badge-dark">Board Certified</span>
+    <span class="badge badge-purple">New Patient</span>
+    <span class="badge badge-teal">Telehealth</span>
+    <span class="badge" style="background:var(--purple-50);color:var(--purple-600);border:1px solid var(--purple-200);">In-Network</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     07 — NAVIGATION
+═══════════════════════════════════ -->
+<div class="sg-section" id="nav">
+  <p class="sg-section-title">07</p>
+  <h2 class="sg-section-heading">Navigation</h2>
+
+  <p class="sg-label" style="margin-bottom:12px;">Primary Nav — Light</p>
+  <div class="nav-preview" style="margin-bottom:16px;">
+    <div class="nav-logo">
+      <div class="logo-mark">PH</div>
+      <div class="logo-text">Premier <span>Hematology</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active">Services</a>
+      <a href="#">Our Team</a>
+      <a href="#">Patient Info</a>
+      <a href="#">Locations</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-ghost btn-sm">Patient Portal</a>
+      <a href="#" class="btn btn-primary btn-sm">Book Now</a>
+    </div>
+  </div>
+
+  <p class="sg-label" style="margin-bottom:12px;">Primary Nav — Dark</p>
+  <div class="nav-preview" style="background:var(--purple-900);margin-bottom:0;">
+    <div class="nav-logo">
+      <div class="logo-mark">PH</div>
+      <div class="logo-text" style="color:white;">Premier <span style="color:var(--purple-300);">Hematology</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#" style="color:rgba(255,255,255,0.5);">Services</a>
+      <a href="#" style="color:white;font-weight:600;">Our Team</a>
+      <a href="#" style="color:rgba(255,255,255,0.5);">Patient Info</a>
+      <a href="#" style="color:rgba(255,255,255,0.5);">Locations</a>
+      <a href="#" style="color:rgba(255,255,255,0.5);">Blog</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-sm" style="color:rgba(255,255,255,0.6);background:transparent;border:none;">Portal</a>
+      <a href="#" class="btn btn-white btn-sm">Book Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     08 — HERO
+═══════════════════════════════════ -->
+<div class="sg-section" id="hero">
+  <p class="sg-section-title">08</p>
+  <h2 class="sg-section-heading">Hero Component</h2>
+
+  <div class="hero-preview">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Board-Certified Hematologists</div>
+      <h1 class="hero-h1">Expert Care for <span>Blood Disorders</span>, Close to Home</h1>
+      <p class="hero-p">Premier Hematology delivers compassionate, cutting-edge treatment for anemia, clotting disorders, leukemia, and more — with same-week appointments available.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-white btn-lg">📅 Book Appointment</a>
+        <a href="#" class="btn btn-outline btn-lg" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.35);">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-label">Patient Satisfaction</div>
+        <div class="hc-val">98.2%</div>
+        <div class="hc-sub">Based on 2,400+ reviews</div>
+        <div class="hero-stat-row">
+          <div class="hero-stat"><div class="n">5.0 ★</div><div class="l">Google</div></div>
+          <div class="hero-stat"><div class="n">5.0 ★</div><div class="l">Healthgrades</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     09 — SPACING
+═══════════════════════════════════ -->
+<div class="sg-section" id="spacing">
+  <p class="sg-section-title">09</p>
+  <h2 class="sg-section-heading">Spacing Scale</h2>
+
+  <div class="space-demo">
+    <div class="space-item"><div class="space-block" style="width:4px;height:4px;"></div><div class="sz">4px</div><div class="nm">xs</div></div>
+    <div class="space-item"><div class="space-block" style="width:8px;height:8px;"></div><div class="sz">8px</div><div class="nm">sm</div></div>
+    <div class="space-item"><div class="space-block" style="width:16px;height:16px;"></div><div class="sz">16px</div><div class="nm">md</div></div>
+    <div class="space-item"><div class="space-block" style="width:24px;height:24px;"></div><div class="sz">24px</div><div class="nm">lg</div></div>
+    <div class="space-item"><div class="space-block" style="width:40px;height:40px;"></div><div class="sz">40px</div><div class="nm">xl</div></div>
+    <div class="space-item"><div class="space-block" style="width:64px;height:64px;"></div><div class="sz">64px</div><div class="nm">2xl</div></div>
+    <div class="space-item"><div class="space-block" style="width:96px;height:96px;"></div><div class="sz">96px</div><div class="nm">3xl</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="sg-label">Border Radius Scale</p>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+    <div style="text-align:center;"><div style="width:48px;height:48px;background:var(--purple-300);border-radius:6px;"></div><div class="sg-note" style="font-size:10px;margin-top:6px;">sm · 6px</div></div>
+    <div style="text-align:center;"><div style="width:48px;height:48px;background:var(--purple-400);border-radius:12px;"></div><div class="sg-note" style="font-size:10px;margin-top:6px;">md · 12px</div></div>
+    <div style="text-align:center;"><div style="width:48px;height:48px;background:var(--purple-500);border-radius:20px;"></div><div class="sg-note" style="font-size:10px;margin-top:6px;">lg · 20px</div></div>
+    <div style="text-align:center;"><div style="width:64px;height:32px;background:var(--purple-600);border-radius:9999px;"></div><div class="sg-note" style="font-size:10px;margin-top:6px;">full · pill</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     10 — MOTIFS
+═══════════════════════════════════ -->
+<div class="sg-section" id="motifs">
+  <p class="sg-section-title">10</p>
+  <h2 class="sg-section-heading">Graphic Motifs & Texture</h2>
+
+  <p class="sg-label" style="margin-bottom:12px;">Gradients</p>
+  <div class="grid-3" style="margin-bottom:28px;">
+    <div>
+      <div class="motif-gradient-1"></div>
+      <p class="sg-note">#2D1254 → #7340A8 · Primary</p>
+    </div>
+    <div>
+      <div class="motif-gradient-2"></div>
+      <p class="sg-note">#7340A8 → #10A0A0 · Accent</p>
+    </div>
+    <div>
+      <div class="motif-gradient-3"></div>
+      <p class="sg-note">#F2E8FB → #D6F5F5 · Light</p>
+    </div>
+  </div>
+
+  <p class="sg-label" style="margin-bottom:12px;">Decorative Elements</p>
+  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div class="motif-orb"></div>
+      <p class="sg-note" style="margin-top:8px;">Orb / Glow</p>
+    </div>
+    <div style="text-align:center;">
+      <div class="motif-ring"></div>
+      <p class="sg-note" style="margin-top:8px;">Ring Halo</p>
+    </div>
+    <div style="text-align:center;">
+      <div class="motif-dot-grid"></div>
+      <p class="sg-note" style="margin-top:8px;">Dot Grid</p>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:80px;height:80px;border-radius:var(--radius-md);background:var(--purple-900);display:flex;align-items:center;justify-content:center;font-size:32px;">🩸</div>
+      <p class="sg-note" style="margin-top:8px;">Med Icon</p>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:80px;height:80px;border-radius:var(--radius-full);background:linear-gradient(135deg,var(--purple-700),var(--teal-500));box-shadow:var(--shadow-purple);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;">PH</div>
+      <p class="sg-note" style="margin-top:8px;">Logo Mark</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="sg-label" style="margin-bottom:12px;">Section Background Patterns</p>
+  <div class="grid-3">
+    <div style="height:80px;border-radius:var(--radius-md);background:var(--bg-page);border:1px solid var(--purple-100);display:flex;align-items:center;justify-content:center;">
+      <span style="font-size:11px;color:var(--gray-500);">bg-page · #FAF5FE</span>
+    </div>
+    <div style="height:80px;border-radius:var(--radius-md);background:var(--bg-section);display:flex;align-items:center;justify-content:center;">
+      <span style="font-size:11px;color:var(--purple-700);">bg-section · #F2E8FB</span>
+    </div>
+    <div style="height:80px;border-radius:var(--radius-md);background:var(--bg-dark);display:flex;align-items:center;justify-content:center;">
+      <span style="font-size:11px;color:var(--purple-300);">bg-dark · #2D1254</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /sg-body -->
+</body>
+</html>
